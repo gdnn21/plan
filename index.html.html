@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>팀 일정 관리</title>
+  <style>
+    :root {
+      --bg: #F7F4EF;
+      --surface: #FDFBF7;
+      --surface-2: #F2ECE2;
+      --border: #E6DFD3;
+      --text: #3A3228;
+      --muted: #7C7062;
+      --accent: #6E5434;
+      --accent-ink: #FDFBF7;
+      --ok-bg: #E8EFE8;
+      --ok-text: #2F5A36;
+      --warn-bg: #F3EAD8;
+      --warn-text: #7A5418;
+      --info-bg: #E6EEF3;
+      --info-text: #2D526B;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #3A3228;
+      color: #FDFBF7;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+    .user-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .user-bar select, .user-bar button, .btn {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 13px;
+      cursor: pointer;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .btn-ghost { background: transparent; color: #FDFBF7; border-color: rgba(253,251,247,0.3); }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 14px; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .tabs { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 3px; }
+    .tab {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .tab.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(58,50,40,0.08); }
+
+    .nav-group { display: flex; gap: 6px; align-items: center; }
+    .month-title { font-weight: 700; font-size: 16px; min-width: 120px; text-align: center; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .summary-card.active { outline: 2px solid var(--accent); }
+    .summary-label { font-size: 12px; color: var(--muted); }
+    .summary-count { font-size: 18px; font-weight: 700; }
+
+    .filters {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .cal-head, .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .cal-head div { text-align: center; font-size: 12px; color: var(--muted); padding: 4px 0; font-weight: 600; }
+    .day-cell {
+      min-height: 92px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .day-cell.other { opacity: 0.45; }
+    .day-cell.selected { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+    .day-num { font-size: 12px; font-weight: 600; }
+    .ev-pill {
+      font-size: 11px;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .day-timeline { display: flex; flex-direction: column; gap: 4px; }
+    .hour-row {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 8px;
+      min-height: 44px;
+      border-top: 1px dashed var(--border);
+      padding-top: 4px;
+    }
+    .hour-label { font-size: 12px; color: var(--muted); }
+    .hour-events { display: flex; flex-direction: column; gap: 4px; }
+
+    .event-card {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+    }
+    .event-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .status-완료 { background: var(--ok-bg); color: var(--ok-text); }
+    .status-진행중 { background: var(--warn-bg); color: var(--warn-text); }
+    .status-예정 { background: var(--info-bg); color: var(--info-text); }
+    .meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .actions { display: flex; gap: 6px; margin-top: 8px; }
+    .actions button { padding: 4px 8px; font-size: 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 50, 40, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">팀 일정 관리</div>
+    <div class="user-bar">
+      <label for="currentUser" style="font-size:12px; opacity:0.85;">계정:</label>
+      <select id="currentUser"></select>
+      <button class="btn-primary" id="openCreateBtn">+ 일정 등록</button>
+      <button class="btn-ghost" id="resetDemoBtn" type="button">샘플 초기화</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="tab active" data-view="month" type="button">월간</button>
+        <button class="tab" data-view="day" type="button">일간</button>
+      </div>
+      <div class="nav-group">
+        <button class="btn" id="prevBtn" type="button">이전</button>
+        <div class="month-title" id="periodTitle"></div>
+        <button class="btn" id="nextBtn" type="button">다음</button>
+        <button class="btn" id="todayBtn" type="button">오늘</button>
+      </div>
+    </div>
+
+    <section class="summary-grid" id="summaryGrid"></section>
+
+    <section class="filters">
+      <span style="font-size:12px; font-weight:700; color:var(--muted);">항목:</span>
+      <div id="categoryFilters" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+      <span style="font-size:12px; font-weight:700; color:var(--muted); margin-left:8px;">멤버:</span>
+      <div id="memberFilters" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+    </section>
+
+    <div class="layout">
+      <section class="panel" id="mainView"></section>
+      <aside class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong id="selectedDateLabel"></strong>
+          <button class="btn" id="quickAddBtn" type="button">+ 추가</button>
+        </div>
+        <div id="dayDetailList"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h3 id="modalTitle" style="margin:0 0 12px;">일정 등록</h3>
+      <form id="eventForm">
+        <input type="hidden" id="eventId" />
+        <div class="row-2">
+          <div class="field">
+            <label for="assignee">담당자</label>
+            <select id="assignee" required></select>
+          </div>
+          <div class="field">
+            <label for="category">항목</label>
+            <select id="category" required>
+              <option value="미팅">미팅</option>
+              <option value="휴가">휴가</option>
+              <option value="카드사용">카드사용</option>
+              <option value="입금요청">입금요청</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="date">날짜</label>
+            <input type="date" id="date" required />
+          </div>
+          <div class="field">
+            <label for="status">상태</label>
+            <select id="status">
+              <option value="예정">예정</option>
+              <option value="진행중">진행중</option>
+              <option value="완료">완료</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="startTime">시작</label>
+            <select id="startTime"></select>
+          </div>
+          <div class="field">
+            <label for="endTime">종료</label>
+            <select id="endTime"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="location">현장 / 장소 / 거래처</label>
+          <input type="text" id="location" placeholder="예: 목동 현장, 한샘 상담실" />
+        </div>
+        <div class="field">
+          <label for="note">메모</label>
+          <textarea id="note" rows="3" placeholder="세부 내용이나 금액/요청사항"></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+          <button type="button" class="btn" id="cancelModalBtn">취소</button>
+          <button type="submit" class="btn btn-primary">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const USERS = [
+      { id: 'park_soyeon', name: '박소연', role: 'admin', color: '#5C6B73' },
+      { id: 'lee_jongchan', name: '이종찬', role: 'member', color: '#4A6FA5' },
+      { id: 'kim_suhun', name: '김수훈', role: 'member', color: '#52796F' },
+      { id: 'lee_ikno', name: '이익노', role: 'member', color: '#8C6D46' },
+      { id: 'lee_yunhwa', name: '이윤화', color: '#6B705C', role: 'member' },
+      { id: 'go_hyeongjun', name: '고형준', role: 'member', color: '#6D597A' },
+      { id: 'lee_donghyeok', name: '이동혁', role: 'member', color: '#3D7A8A' },
+      { id: 'park_huiman', name: '박희만', role: 'member', color: '#7F6A52' }
+    ];
+    const CATEGORIES = ['미팅', '휴가', '카드사용', '입금요청'];
+    const STORAGE_KEY = 'team_schedule_beige_v1';
+
+    function formatDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function seedEvents() {
+      const today = formatDate(new Date());
+      return [
+        { id: 'e1', assignee: 'lee_jongchan', category: '미팅', date: today, startTime: '10:00', endTime: '11:30', location: '현장 미팅', note: '도배·마감 일정 협의', status: '진행중' },
+        { id: 'e2', assignee: 'park_huiman', category: '입금요청', date: today, startTime: '14:00', endTime: '14:30', location: '자재 거래처', note: '선결제 잔금 확인 요청', status: '예정' },
+        { id: 'e3', assignee: 'lee_yunhwa', category: '카드사용', date: today, startTime: '16:00', endTime: '16:30', location: '건자재 마트', note: '부자재 구매 영수증 첨부 예정', status: '완료' },
+        { id: 'e4', assignee: 'go_hyeongjun', category: '휴가', date: today, startTime: '09:00', endTime: '18:00', location: '연차', note: '종일 부재', status: '예정' }
+      ];
+    }
+
+    const state = {
+      currentUserId: 'park_soyeon',
+      view: 'month',
+      cursor: new Date(),
+      selectedDate: formatDate(new Date()),
+      selectedCategories: new Set(CATEGORIES),
+      selectedMembers: new Set(USERS.map(u => u.id)),
+      events: loadEvents()
+    };
+
+    function loadEvents() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return seedEvents();
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : seedEvents();
+      } catch {
+        return seedEvents();
+      }
+    }
+
+    function saveEvents() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.events));
+    }
+
+    function getUser(id) {
+      return USERS.find(u => u.id === id) || USERS[0];
+    }
+
+    function isAdmin() {
+      return getUser(state.currentUserId).role === 'admin';
+    }
+
+    function initTimeSelects() {
+      const startSel = document.getElementById('startTime');
+      const endSel = document.getElementById('endTime');
+      startSel.innerHTML = '';
+      endSel.innerHTML = '';
+      for (let h = 8; h <= 21; h++) {
+        for (const m of ['00', '30']) {
+          if (h === 21 && m === '30') continue;
+          const val = `${String(h).padStart(2, '0')}:${m}`;
+          startSel.add(new Option(val, val));
+          endSel.add(new Option(val, val));
+        }
+      }
+      startSel.addEventListener('change', autoAdjustEndTime);
+    }
+
+    function autoAdjustEndTime() {
+      const startVal = document.getElementById('startTime').value;
+      const endSel = document.getElementById('endTime');
+      const opts = Array.from(endSel.options).map(o => o.value);
+      const idx = opts.indexOf(startVal);
+      if (idx >= 0 && opts.indexOf(endSel.value) <= idx) {
+        endSel.value = opts[Math.min(idx + 1, opts.length - 1)];
+      }
+    }
+
+    function populateAssigneeDropdown(selectedId) {
+      const sel = document.getElementById('assignee');
+      sel.innerHTML = '';
+      const pool = isAdmin() ? USERS : USERS.filter(u => u.id === state.currentUserId);
+      pool.forEach(u => sel.add(new Option(u.name, u.id)));
+      sel.value = pool.some(u => u.id === selectedId) ? selectedId : pool[0].id;
+    }
+
+    function filteredEvents() {
+      return state.events.filter(ev => {
+        if (!state.selectedCategories.has(ev.category)) return false;
+        if (!state.selectedMembers.has(ev.assignee)) return false;
+        return true;
+      });
+    }
+
+    function renderTopUsers() {
+      const sel = document.getElementById('currentUser');
+      sel.innerHTML = '';
+      USERS.forEach(u => {
+        const label = u.role === 'admin' ? `${u.name} (관리자)` : u.name;
+        sel.add(new Option(label, u.id));
+      });
+      sel.value = state.currentUserId;
+    }
+
+    function renderSummary() {
+      const grid = document.getElementById('summaryGrid');
+      const monthKey = `${state.cursor.getFullYear()}-${String(state.cursor.getMonth() + 1).padStart(2, '0')}`;
+      const monthEvents = state.events.filter(e => e.date.startsWith(monthKey) && state.selectedMembers.has(e.assignee));
+      grid.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const count = monthEvents.filter(e => e.category === cat).length;
+        const active = state.selectedCategories.size === 1 && state.selectedCategories.has(cat);
+        const card = document.createElement('div');
+        card.className = `summary-card ${active ? 'active' : ''}`;
+        card.innerHTML = `<span class="summary-label">${cat}</span><span class="summary-count">${count}</span>`;
+        card.addEventListener('click', () => {
+          if (active) {
+            state.selectedCategories = new Set(CATEGORIES);
+          } else {
+            state.selectedCategories = new Set([cat]);
+          }
+          render();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function renderFilters() {
+      const catWrap = document.getElementById('categoryFilters');
+      catWrap.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'chip';
+        chip.style.opacity = state.selectedCategories.has(cat) ? '1' : '0.45';
+        chip.textContent = cat;
+        chip.addEventListener('click', () => {
+          if (state.selectedCategories.has(cat)) {
+            if (state.selectedCategories.size > 1) state.selectedCategories.delete(cat);
+          } else {
+            state.selectedCategories.add(cat);
+          }
+          render();
+        });
+        catWrap.appendChild(chip);
+      });
+
+      const memWrap = document.getElementById('memberFilters');
+      memWrap.innerHTML = '';
+      USERS.forEach(u => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'chip';
+        chip.style.opacity = state.selectedMembers.has(u.id) ? '1' : '0.45';
+        chip.innerHTML = `<span class="dot" style="background:${u.color}"></span>${u.name}`;
+        chip.addEventListener('click', () => {
+          if (state.selectedMembers.has(u.id)) {
+            if (state.selectedMembers.size > 1) state.selectedMembers.delete(u.id);
+          } else {
+            state.selectedMembers.add(u.id);
+          }
+          render();
+        });
+        memWrap.appendChild(chip);
+      });
+    }
+
+    function renderMonthView(container, events) {
+      const year = state.cursor.getFullYear();
+      const month = state.cursor.getMonth();
+      document.getElementById('periodTitle').textContent = `${year}년 ${month + 1}월`;
+
+      const firstDay = new Date(year, month, 1);
+      const startOffset = firstDay.getDay();
+      const gridStart = new Date(year, month, 1 - startOffset);
+
+      let html = '<div class="cal-head"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div><div class="cal-grid">';
+      for (let i = 0; i < 42; i++) {
+        const d = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
+        const key = formatDate(d);
+        const isOther = d.getMonth() !== month;
+        const isSel = key === state.selectedDate;
+        const dayEvs = events.filter(e => e.date === key);
+        html += `<div class="day-cell ${isOther ? 'other' : ''} ${isSel ? 'selected' : ''}" data-date="${key}">`;
+        html += `<div class="day-num">${d.getDate()}</div>`;
+        dayEvs.slice(0, 3).forEach(ev => {
+          const u = getUser(ev.assignee);
+          html += `<div class="ev-pill"><span class="dot" style="background:${u.color}"></span>${u.name} · ${ev.category}</div>`;
+        });
+        if (dayEvs.length > 3) html += `<div class="meta">+${dayEvs.length - 3}건</div>`;
+        html += '</div>';
+      }
+      html += '</div>';
+      container.innerHTML = html;
+
+      container.querySelectorAll('.day-cell').forEach(cell => {
+        cell.addEventListener('click', () => {
+          state.selectedDate = cell.dataset.date;
+          render();
+        });
+      });
+    }
+
+    function renderDayView(container, events) {
+      const d = new Date(state.selectedDate + 'T00:00:00');
+      document.getElementById('periodTitle').textContent = state.selectedDate;
+      const dayEvents = events.filter(e => e.date === state.selectedDate).sort((a, b) => a.startTime.localeCompare(b.startTime));
+
+      let html = `<h3 style="margin:0 0 10px;">${d.getMonth() + 1}월 ${d.getDate()}일 시간표</h3><div class="day-timeline">`;
+      for (let h = 8; h <= 21; h++) {
+        const hh = `${String(h).padStart(2, '0')}:00`;
+        const matches = dayEvents.filter(e => Number(e.startTime.split(':')[0]) === h);
+        html += `<div class="hour-row"><div class="hour-label">${hh}</div><div class="hour-events">`;
+        matches.forEach(ev => {
+          const u = getUser(ev.assignee);
+          html += `<div class="ev-pill"><span class="dot" style="background:${u.color}"></span>${ev.startTime}~${ev.endTime} ${u.name} [${ev.category}] ${ev.location || ''}</div>`;
+        });
+        html += '</div></div>';
+      }
+      html += '</div>';
+      container.innerHTML = html;
+    }
+
+    function renderSideDetail(events) {
+      document.getElementById('selectedDateLabel').textContent = `${state.selectedDate} 일정`;
+      const list = document.getElementById('dayDetailList');
+      const dayEvents = events.filter(e => e.date === state.selectedDate).sort((a, b) => a.startTime.localeCompare(b.startTime));
+
+      if (!dayEvents.length) {
+        list.innerHTML = '<div class="meta">표시할 일정이 없습니다.</div>';
+        return;
+      }
+
+      list.innerHTML = '';
+      dayEvents.forEach(ev => {
+        const u = getUser(ev.assignee);
+        const canEdit = isAdmin() || ev.assignee === state.currentUserId;
+        const card = document.createElement('div');
+        card.className = 'event-card';
+        card.innerHTML = `
+          <div class="event-top">
+            <div><span class="dot" style="background:${u.color}"></span> <strong>${u.name}</strong> · <span class="badge">${ev.category}</span></div>
+            <span class="badge status-${ev.status}">${ev.status}</span>
+          </div>
+          <div class="meta">${ev.startTime} ~ ${ev.endTime}${ev.location ? ` · ${ev.location}` : ''}</div>
+          ${ev.note ? `<div style="font-size:13px; margin-top:6px;">${ev.note}</div>` : ''}
+          ${canEdit ? `<div class="actions"><button data-edit="${ev.id}">수정</button><button data-del="${ev.id}">삭제</button></div>` : ''}
+        `;
+        const editBtn = card.querySelector('[data-edit]');
+        const delBtn = card.querySelector('[data-del]');
+        if (editBtn) editBtn.addEventListener('click', () => openModal(ev));
+        if (delBtn) delBtn.addEventListener('click', () => {
+          state.events = state.events.filter(item => item.id !== ev.id);
+          saveEvents();
+          render();
+        });
+        list.appendChild(card);
+      });
+    }
+
+    function openModal(ev = null) {
+      document.getElementById('modalTitle').textContent = ev ? '일정 수정' : '일정 등록';
+      document.getElementById('eventId').value = ev ? ev.id : '';
+      populateAssigneeDropdown(ev ? ev.assignee : state.currentUserId);
+      document.getElementById('category').value = ev ? ev.category : '미팅';
+      document.getElementById('date').value = ev ? ev.date : state.selectedDate;
+      document.getElementById('status').value = ev ? ev.status : '예정';
+      document.getElementById('startTime').value = ev ? ev.startTime : '09:00';
+      document.getElementById('endTime').value = ev ? ev.endTime : '10:00';
+      document.getElementById('location').value = ev ? (ev.location || '') : '';
+      document.getElementById('note').value = ev ? (ev.note || '') : '';
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function render() {
+      renderTopUsers();
+      renderSummary();
+      renderFilters();
+      const events = filteredEvents();
+      const mainView = document.getElementById('mainView');
+      if (state.view === 'month') renderMonthView(mainView, events);
+      else renderDayView(mainView, events);
+      renderSideDetail(events);
+    }
+
+    document.getElementById('currentUser').addEventListener('change', e => {
+      state.currentUserId = e.target.value;
+      render();
+    });
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        state.view = btn.dataset.view;
+        render();
+      });
+    });
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (state.view === 'month') state.cursor = new Date(state.cursor.getFullYear(), state.cursor.getMonth() - 1, 1);
+      else {
+        const d = new Date(state.selectedDate + 'T00:00:00');
+        d.setDate(d.getDate() - 1);
+        state.selectedDate = formatDate(d);
+        state.cursor = d;
+      }
+      render();
+    });
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (state.view === 'month') state.cursor = new Date(state.cursor.getFullYear(), state.cursor.getMonth() + 1, 1);
+      else {
+        const d = new Date(state.selectedDate + 'T00:00:00');
+        d.setDate(d.getDate() + 1);
+        state.selectedDate = formatDate(d);
+        state.cursor = d;
+      }
+      render();
+    });
+    document.getElementById('todayBtn').addEventListener('click', () => {
+      const now = new Date();
+      state.cursor = now;
+      state.selectedDate = formatDate(now);
+      render();
+    });
+    document.getElementById('openCreateBtn').addEventListener('click', () => openModal());
+    document.getElementById('quickAddBtn').addEventListener('click', () => openModal());
+    document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+    document.getElementById('modalBackdrop').addEventListener('click', e => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+      state.events = seedEvents();
+      saveEvents();
+      render();
+    });
+    document.getElementById('eventForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('eventId').value || `e_${Date.now()}`;
+      const record = {
+        id,
+        assignee: document.getElementById('assignee').value,
+        category: document.getElementById('category').value,
+        date: document.getElementById('date').value,
+        status: document.getElementById('status').value,
+        startTime: document.getElementById('startTime').value,
+        endTime: document.getElementById('endTime').value,
+        location: document.getElementById('location').value.trim(),
+        note: document.getElementById('note').value.trim()
+      };
+      const idx = state.events.findIndex(item => item.id === id);
+      if (idx >= 0) state.events[idx] = record;
+      else state.events.push(record);
+      state.selectedDate = record.date;
+      saveEvents();
+      closeModal();
+      render();
+    });
+
+    initTimeSelects();
+    render();
+  </script>
+</body>
+</html>
