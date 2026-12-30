@@ -302,10 +302,11 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">GDesign Studio <span class="version-tag">v26.12.30.24</span></div>
+    <div class="brand">GDesign Studio <span class="version-tag">v26.12.30.25</span></div>
     <div class="user-bar">
       <span id="meLabel" style="font-size:13px;"></span>
       <button class="btn-primary" id="openCreateBtn">+ 등록</button>
+      <button class="btn-ghost" id="briefBtn" type="button">오늘종합</button>
       <button class="btn-ghost" id="refreshBtn" type="button">새로고침</button>
       <button class="btn-ghost" id="logoutBtn" type="button">로그아웃</button>
     </div>
@@ -351,6 +352,14 @@
     </div>
 
   </main>
+
+  <div class="modal-backdrop" id="briefBackdrop">
+    <div class="modal">
+      <h3 id="briefTitle" style="margin:0 0 12px;">오늘 종합</h3>
+      <div id="briefBody" style="font-size:14px;"></div>
+      <button class="btn btn-primary" id="briefCloseBtn" type="button" style="width:100%; margin-top:14px;">확인</button>
+    </div>
+  </div>
 
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal">
@@ -492,7 +501,7 @@
 
   <div class="modal-backdrop open" id="loginBackdrop" style="background:var(--bg); z-index:60;">
     <form class="modal" id="loginForm" style="max-width:320px;">
-      <h3 style="margin:0 0 12px; display:flex; align-items:baseline; gap:6px;">GDesign Studio <span style="font-size:11px; font-weight:400; color:var(--muted);">v26.12.30.24</span></h3>
+      <h3 style="margin:0 0 12px; display:flex; align-items:baseline; gap:6px;">GDesign Studio <span style="font-size:11px; font-weight:400; color:var(--muted);">v26.12.30.25</span></h3>
       <div class="field"><label for="loginName">이름</label><input id="loginName" autocomplete="username" required /></div>
       <div class="field"><label for="loginPin">비밀번호</label><input id="loginPin" type="password" autocomplete="current-password" required /></div>
       <div class="meta" id="loginMsg" role="alert"></div>
@@ -667,8 +676,46 @@
       document.getElementById('meLabel').textContent = data.me.role === 'admin' ? `${data.me.name} (관리자)` : data.me.name;
       document.getElementById('loginBackdrop').classList.remove('open');
       render();
+      if (!briefShown) {
+        briefShown = true;
+        let seen = '';
+        try { seen = localStorage.getItem('brief_seen') || ''; } catch {}
+        if (seen !== formatDate(new Date())) showBrief(false);
+      }
     }
 
+
+    let briefShown = false;
+    function showBrief(force) {
+      const today = formatDate(new Date());
+      const tmr = formatDate(new Date(Date.now() + 86400000));
+      const rows = [];
+      const sec = (title, items) => { if (items.length) rows.push(`<div style="font-weight:700; margin:12px 0 6px;">${title}</div>` + items.join('')); };
+      const line = txt => `<div style="padding:7px 10px; margin-bottom:5px; border:1px solid var(--border); border-radius:8px; background:var(--bg);">${txt}</div>`;
+      const evs = state.events;
+      sec('공지 · 미팅', evs.filter(e => e.category === '미팅' && e.date === today)
+        .sort((a,b) => a.startTime.localeCompare(b.startTime))
+        .map(e => line(`<strong>${esc(e.startTime)}</strong> ${isNotice(e) ? '<span class="badge">공지</span> ' : ''}${esc(getUser(e.assignee).name)} · ${esc(String(e.note || '').replace(/^\[공지\]\s?/, '').split('\n')[0] || '미팅')}`)));
+      sec('근무', evs.filter(e => e.category === '근무' && e.date === today)
+        .map(e => line(`${esc(getUser(e.assignee).name)} · ${esc(e.workType || '')}`)));
+      const sites = evs.filter(e => e.category === '계약현장');
+      sec('공사 시작 · 종료', sites.flatMap(e => [
+        e.startDate === today ? line(`<strong>시작</strong> ${esc(e.siteName || '')} · ${esc(getUser(e.assignee).name)}`) : '',
+        e.endDate === today ? line(`<strong>종료</strong> ${esc(e.siteName || '')} · ${esc(getUser(e.assignee).name)}`) : ''
+      ]).filter(Boolean));
+      const pays = [];
+      sites.forEach(e => [['계약금',e.pay1],['착수금',e.pay2],['중도금',e.pay3],['잔금',e.pay4]].forEach(x => {
+        const dm = String(x[1] || '').match(/\d{4}-\d{2}-\d{2}/);
+        if (!dm || (dm[0] !== today && dm[0] !== tmr)) return;
+        const amt = String(x[1]).replace(/\d{4}-\d{2}-\d{2}/,'').replace(/[^0-9]/g,'');
+        pays.push(line(`<strong>${dm[0] === today ? '오늘' : '내일'} ${x[0]}</strong> ${esc(e.siteName || '')} · ${esc(getUser(e.assignee).name)}${amt ? ' · ' + won(amt) : ''}`));
+      }));
+      sec('수금 체크', pays);
+      if (!rows.length && !force) return;
+      document.getElementById('briefTitle').textContent = '오늘 종합 (' + today + ')';
+      document.getElementById('briefBody').innerHTML = rows.length ? rows.join('') : '<div class="meta">오늘 일정이 없습니다.</div>';
+      document.getElementById('briefBackdrop').classList.add('open');
+    }
     function showLogin() {
       setToken('');
       seq++;
@@ -1155,6 +1202,14 @@
     document.getElementById('searchInput').addEventListener('input', e => {
       state.searchQuery = e.target.value.trim();
       renderSearch();
+    });
+    document.getElementById('briefBtn').addEventListener('click', () => showBrief(true));
+    document.getElementById('briefCloseBtn').addEventListener('click', () => {
+      try { localStorage.setItem('brief_seen', formatDate(new Date())); } catch {}
+      document.getElementById('briefBackdrop').classList.remove('open');
+    });
+    document.getElementById('briefBackdrop').addEventListener('click', e => {
+      if (e.target.id === 'briefBackdrop') document.getElementById('briefCloseBtn').click();
     });
     initTimeSelects();
     render();
