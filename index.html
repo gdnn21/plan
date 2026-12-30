@@ -302,7 +302,7 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">GDesign Studio <span class="version-tag">v26.12.30.23</span></div>
+    <div class="brand">GDesign Studio <span class="version-tag">v26.12.30.24</span></div>
     <div class="user-bar">
       <span id="meLabel" style="font-size:13px;"></span>
       <button class="btn-primary" id="openCreateBtn">+ 등록</button>
@@ -332,6 +332,11 @@
       <div id="categoryFilters" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
       <span style="font-size:12px; font-weight:700; color:var(--muted); margin-left:8px;">멤버:</span>
       <div id="memberFilters" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+    </section>
+
+    <section class="panel" style="margin-bottom:12px; padding:10px 12px;">
+      <input type="search" id="searchInput" placeholder="검색: 현장명, 고객명, 메모 등 (예: 신정대림)" style="width:100%; padding:9px 11px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); font-size:14px;" />
+      <div id="searchResults" style="margin-top:8px;"></div>
     </section>
 
     <div class="layout">
@@ -487,7 +492,7 @@
 
   <div class="modal-backdrop open" id="loginBackdrop" style="background:var(--bg); z-index:60;">
     <form class="modal" id="loginForm" style="max-width:320px;">
-      <h3 style="margin:0 0 12px; display:flex; align-items:baseline; gap:6px;">GDesign Studio <span style="font-size:11px; font-weight:400; color:var(--muted);">v26.12.30.23</span></h3>
+      <h3 style="margin:0 0 12px; display:flex; align-items:baseline; gap:6px;">GDesign Studio <span style="font-size:11px; font-weight:400; color:var(--muted);">v26.12.30.24</span></h3>
       <div class="field"><label for="loginName">이름</label><input id="loginName" autocomplete="username" required /></div>
       <div class="field"><label for="loginPin">비밀번호</label><input id="loginPin" type="password" autocomplete="current-password" required /></div>
       <div class="meta" id="loginMsg" role="alert"></div>
@@ -516,6 +521,7 @@
       selectedCategories: new Set(['미팅']),
       selectedMembers: new Set(),
       selectedSiteId: '',
+      searchQuery: '',
       events: []
     };
 
@@ -980,6 +986,42 @@
       const editBtn = wrap.querySelector('[data-gantt-edit]');
       if (editBtn) editBtn.addEventListener('click', () => openModal(sel));
     }
+
+    function renderSearch() {
+      const wrap = document.getElementById('searchResults');
+      const q = state.searchQuery.replace(/\s+/g, '').toLowerCase();
+      if (!q) { wrap.innerHTML = ''; return; }
+      const hits = state.events.filter(ev => {
+        const u = getUser(ev.assignee);
+        const hay = [ev.category, catLabel(ev), u.name, ev.date, ev.note, ev.site, ev.siteName,
+          ev.address, ev.customer, ev.phone, ev.purpose, ev.etc, ev.bank, ev.receiver,
+          ev.hanssemNo, ev.workType].join(' ').replace(/\s+/g, '').toLowerCase();
+        return hay.includes(q);
+      }).sort((a, b) => (b.date + b.startTime).localeCompare(a.date + a.startTime));
+      if (!hits.length) { wrap.innerHTML = '<div class="meta">검색 결과가 없습니다.</div>'; return; }
+      wrap.innerHTML = `<div class="meta" style="margin-bottom:6px;">${hits.length}건 찾음 (최신순)</div>` +
+        hits.slice(0, 50).map(ev => {
+          const u = getUser(ev.assignee);
+          const title = ev.siteName || ev.site || String(ev.note || '').replace(/^\[공지\]\s?/, '').split('\n')[0] || catLabel(ev);
+          return `<button type="button" data-search-id="${esc(ev.id)}" style="display:block; width:100%; text-align:left; padding:8px 10px; margin-bottom:6px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); cursor:pointer; font-size:13px;">
+            <strong>${esc(ev.date)}</strong> ${ev.category === '미팅' ? esc(ev.startTime) : ''} · <span class="badge">${esc(catLabel(ev))}</span> · ${esc(u.name)} · ${esc(title)}
+            <div class="meta">${esc(eventDetail(ev))}</div>
+          </button>`;
+        }).join('');
+      wrap.querySelectorAll('[data-search-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ev = state.events.find(e => e.id === btn.dataset.searchId);
+          if (!ev) return;
+          state.selectedDate = ev.date;
+          state.cursor = new Date(ev.date + 'T00:00:00');
+          state.selectedCategories.add(ev.category);
+          state.selectedMembers.add(ev.assignee);
+          if (ev.category === '계약현장') state.selectedSiteId = ev.id;
+          render();
+          document.getElementById('dayDetailList').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
     function render() {
       renderSummary();
       renderFilters();
@@ -989,6 +1031,7 @@
       else renderDayView(mainView, events);
       renderSideDetail(events);
       renderGantt();
+      renderSearch();
     }
 
     document.querySelectorAll('.tab').forEach(btn => {
@@ -1109,6 +1152,10 @@
       if (token && !document.hidden && !document.getElementById('modalBackdrop').classList.contains('open')) sync().catch(() => {});
     }, 60000);
 
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.searchQuery = e.target.value.trim();
+      renderSearch();
+    });
     initTimeSelects();
     render();
     if (token) {
