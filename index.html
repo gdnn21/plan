@@ -99,7 +99,7 @@
 
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(3,1fr);
       gap: 8px;
       margin-bottom: 12px;
     }
@@ -132,7 +132,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 9px;
+      padding: 2px 8px; flex:none; white-space:nowrap;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -150,7 +150,7 @@
     }
     @media (max-width: 900px) {
       .layout { grid-template-columns: 1fr; }
-      .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .summary-grid { grid-template-columns: repeat(3,1fr); }
     }
 
     .panel {
@@ -276,14 +276,14 @@
       .toolbar { gap: 6px; }
       .nav-group .btn { padding: 8px 10px; font-size: 13px; }
       .summary-grid { gap: 6px; }
-      .summary-card { padding: 8px 10px; }
+      .summary-card { padding: 10px 12px; }
       .panel { padding: 8px; }
       .cal-head, .cal-grid { gap: 2px; }
       .day-cell { min-height: 58px; padding: 3px; border-radius: 6px; }
       .day-num { font-size: 12px; }
       .ev-pill { font-size: 0; padding: 2px; border: none; background: transparent; justify-content: center; }
       .ev-pill .dot { width: 7px; height: 7px; }
-      .chip { padding: 6px 10px; font-size: 13px; }
+      .chip { padding: 3px 8px; font-size: 12px; }
       .field input, .field select, .field textarea { font-size: 16px; padding: 10px; }
       .modal { max-height: 92vh; overflow-y: auto; padding: 14px; }
       .actions button { padding: 8px 14px; font-size: 13px; }
@@ -291,28 +291,70 @@
     }
 
     .gantt-head { font-size:12px; color:var(--muted); margin-bottom:6px; }
-    .gantt-months { display:grid; grid-template-columns:repeat(3,1fr); text-align:center; font-weight:600; }
+    .gantt-months { display:grid; grid-template-columns:repeat(4,1fr); text-align:center; font-weight:600; }
     .gantt-row { margin-bottom:6px; }
     .gantt-name { font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .gantt-track { position:relative; height:22px; background:var(--bg); border:1px solid var(--border); border-radius:6px; }
     .gantt-bar { cursor:pointer; position:absolute; top:3px; height:14px; border-radius:4px; background:#E9DCC4; border:1px solid #C9B28C; min-width:6px; }
     .gantt-bar span { position:absolute; left:6px; top:0; font-size:11px; font-weight:600; line-height:14px; color:#3A3228; white-space:nowrap; }
     
+    .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:var(--surface);border-top:1px solid var(--border);padding:6px 10px calc(6px + env(safe-area-inset-bottom));}
+    .bottom-nav button{flex:1;border:none;background:transparent;padding:9px 4px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;border-radius:10px;}
+    .bottom-nav button.active{background:var(--surface-2);color:var(--accent);}
+    body{padding-bottom:64px;}
+    .dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    @media(max-width:800px){.dash-grid{grid-template-columns:1fr;}}
+    .dash-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;}
+    .dash-card h3{margin:0 0 10px;font-size:15px;}
+    .site-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;align-items:start;}
+    @media(max-width:800px){.site-grid{grid-template-columns:1fr;}}
+    .site-grid .site-card{margin-top:0;}
+    .site-card{background:var(--card,#fff);border:1px solid var(--border);border-radius:16px;padding:16px;margin-top:12px;}
+    .site-card h3{margin:0 0 6px;font-size:16px;}
+    .info-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);font-size:14px;}
+    .info-row:last-child{border-bottom:none;}
+    .info-row .k{color:var(--muted);flex:none;}
+    .info-row .v{font-weight:600;text-align:right;word-break:break-word;}
+    .pill-btn{border:none;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;background:#1d5fb8;color:#fff;}
+    .pill-btn:disabled{opacity:.45;cursor:default;}
+    .seg{display:flex;gap:8px;margin-top:8px;}
+    .seg button{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:8px 18px;cursor:pointer;font-weight:600;}
+    .seg button.on{background:#e3edfb;border-color:#1d5fb8;color:#1d5fb8;}
+    .status-badge{display:inline-block;background:#1d5fb8;color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;margin:6px 0 2px;}
+    .photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-top:10px;}
+    .photo-grid img{width:100%;height:90px;object-fit:cover;border-radius:10px;}
+    .dash-row{display:block;width:100%;text-align:left;padding:8px 10px;margin-bottom:6px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);cursor:pointer;font-size:13px;}
+    .day-num.holiday,.day-num.sunday{color:#C0392B;} .day-num.saturday{color:#2D526B;}
+    .holiday-name{font-size:10px;color:#C0392B;font-weight:700;line-height:1.2;}
+    .pay-list{width:100%;border-collapse:collapse;font-size:13px;}
+    .pay-list th,.pay-list td{padding:7px 8px;border:1px solid var(--border);text-align:left;}
+    .pay-list th{background:var(--surface-2);}
+    .pay-list input[type=checkbox]{width:18px;height:18px;vertical-align:middle;}
+    @media(min-width:901px){body{padding-bottom:0;padding-left:170px;}
+      .bottom-nav{left:0;right:auto;top:0;bottom:0;width:170px;flex-direction:column;justify-content:flex-start;gap:6px;border-top:none;border-right:1px solid var(--border);padding:72px 12px 12px;}
+      .bottom-nav button{flex:none;text-align:left;padding:12px 14px;font-size:15px;}}
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">GDesign Studio <span class="version-tag">v26.12.30.25</span></div>
+    <div class="brand">GDesign Studio <span class="version-tag">v26.12.31.055</span></div>
     <div class="user-bar">
       <span id="meLabel" style="font-size:13px;"></span>
-      <button class="btn-primary" id="openCreateBtn">+ 등록</button>
-      <button class="btn-ghost" id="briefBtn" type="button">오늘종합</button>
-      <button class="btn-ghost" id="refreshBtn" type="button">새로고침</button>
-      <button class="btn-ghost" id="logoutBtn" type="button">로그아웃</button>
+      <button class="btn-ghost" id="briefBtn" type="button">하루콕</button>
     </div>
   </header>
 
   <main class="container">
+    <section id="homeView"></section>
+    <div id="siteView" style="display:none;">
+    <div class="toolbar"><div class="month-title" id="siteTitle">계약현장</div>
+      <div class="nav-group"><button class="btn" id="sitePrevBtn" type="button">‹ 이전달</button><button class="btn" id="siteTodayBtn" type="button">오늘</button><button class="btn" id="siteNextBtn" type="button">다음달 ›</button></div></div>
+    <section class="panel" style="margin-bottom:12px;">
+      <div id="gantt" ></div>
+    </section>
+
+    </div>
+    <div id="scheduleView" style="display:none;">
     <div class="toolbar">
       <div class="month-title" id="periodTitle"></div>
       <div class="nav-group">
@@ -322,21 +364,15 @@
       </div>
     </div>
 
-    <section class="panel" style="margin-bottom:12px;">
-      <div id="gantt" ></div>
-    </section>
-
     <section class="summary-grid" id="summaryGrid"></section>
 
     <section class="filters">
-      <span style="font-size:12px; font-weight:700; color:var(--muted);">구분:</span>
-      <div id="categoryFilters" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
       <span style="font-size:12px; font-weight:700; color:var(--muted); margin-left:8px;">멤버:</span>
-      <div id="memberFilters" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+      <div id="memberFilters" style="display:flex; flex-wrap:nowrap; overflow-x:auto; gap:5px; padding-bottom:2px; scrollbar-width:none;"></div>
     </section>
 
     <section class="panel" style="margin-bottom:12px; padding:10px 12px;">
-      <input type="search" id="searchInput" placeholder="검색: 현장명, 고객명, 메모 등 (예: 신정대림)" style="width:100%; padding:9px 11px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); font-size:14px;" />
+      <input type="search" id="searchInput" placeholder="검색: 미팅, 휴가 메모 등" style="width:100%; padding:9px 11px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); font-size:14px;" />
       <div id="searchResults" style="margin-top:8px;"></div>
     </section>
 
@@ -350,8 +386,14 @@
         <div id="dayDetailList"></div>
       </aside>
     </div>
-
+    </div>
   </main>
+  <nav class="bottom-nav">
+    <button type="button" id="navHome" class="active">홈</button>
+    <button type="button" id="navSite">계약현장</button>
+    <button type="button" id="navSchedule">일정</button>
+    <button type="button" id="navCreate">+ 등록</button>
+  </nav>
 
   <div class="modal-backdrop" id="briefBackdrop">
     <div class="modal">
@@ -370,18 +412,19 @@
           <label for="category">구분</label>
           <select id="category" required>
             <option value="미팅">미팅</option>
-            <option value="근무">근무</option>
+            <option value="근무">휴가</option>
+            <option value="주말근무">주말근무</option>
             <option value="카드사용내역">카드사용내역</option>
             <option value="입금요청">입금요청</option>
             <option value="계약현장">계약현장</option>
             <option value="공지" id="noticeOption">공지 (관리자 전용, 전원 표시)</option>
           </select>
         </div>
-        <div class="field" data-cat="미팅 근무">
+        <div class="field" data-cat="미팅 근무 주말근무">
           <label for="assignee">담당자</label>
           <select id="assignee"></select>
         </div>
-        <div class="field" data-cat="미팅 근무 카드사용내역 공지">
+        <div class="field" data-cat="미팅 근무 주말근무 카드사용내역 공지">
           <label for="date" id="dateLabel">날짜</label>
           <input type="date" id="date" />
         </div>
@@ -390,14 +433,22 @@
           <div class="field"><label for="endTime">종료</label><select id="endTime"></select></div>
         </div>
         <div class="field" data-cat="근무">
-          <label for="workType">근무형태</label>
+          <label for="workType">휴가종류</label>
           <select id="workType">
             <option>휴가</option><option>연차</option><option>대체휴무</option><option>반차</option><option>외근</option>
           </select>
         </div>
+        <div class="field" data-cat="주말근무">
+          <label for="place">장소</label>
+          <input type="text" id="place" placeholder="근무 장소" />
+        </div>
+        <div class="field" id="weekendPickWrap" style="display:none;">
+          <label>사용할 주말근무 (여러 개 선택 가능)</label>
+          <div id="weekendPick"></div>
+        </div>
         <div class="field" data-cat="카드사용내역 입금요청">
           <label for="site">현장명</label>
-          <input type="text" id="site" />
+          <select id="site"></select><input type="text" id="siteEtc" placeholder="현장명 직접 입력" style="display:none; margin-top:6px;" />
         </div>
         <div class="field" data-cat="카드사용내역 입금요청">
           <label for="purpose">사용목적</label>
@@ -472,16 +523,6 @@
           <label for="hanssemNo">한샘현장번호</label>
           <input type="text" id="hanssemNo" />
         </div>
-        <div class="field" data-cat="계약현장">
-          <label for="contractFile">계약서 첨부 (PDF, 이미지, 한글, 엑셀 등)</label>
-          <input type="file" id="contractFile" style="font-size:12px;" />
-          <div id="contractFileNow" style="margin-top:4px;"></div>
-        </div>
-        <div class="field" data-cat="계약현장">
-          <label for="estimateFile">견적서 첨부</label>
-          <input type="file" id="estimateFile" style="font-size:12px;" />
-          <div id="estimateFileNow" style="margin-top:4px;"></div>
-        </div>
         <div class="field" data-cat="미팅 근무 공지">
           <label for="note">메모</label>
           <textarea id="note" rows="3" placeholder="세부 내용"></textarea>
@@ -499,9 +540,23 @@
     </div>
   </div>
 
+
+  <div class="modal-backdrop" id="endBackdrop">
+    <div class="modal" style="max-width:520px; max-height:90vh; overflow:auto;">
+      <h3 style="margin:0 0 6px;" id="endTitle">현장 종료</h3>
+      <div class="meta" style="margin-bottom:12px;">종료 자료를 올려줘. 여러 장이면 한 번에 여러 개 골라도 돼. 이미 올린 건 아래에 표시돼.</div>
+      <div id="endExisting" style="margin-bottom:12px;"></div>
+      <div class="field"><label>0. 계약서</label><input type="file" id="endContract" multiple style="font-size:12px;" /></div><div class="field"><label>1. 견적서</label><input type="file" id="endEstimate" multiple style="font-size:12px;" /></div><div class="field"><label>2. 작업지시서</label><input type="file" id="endOrder" multiple style="font-size:12px;" /></div><div class="field"><label>3. 고객 카톡 캡쳐</label><input type="file" id="endKakaoCustomer" multiple style="font-size:12px;" /></div><div class="field"><label>4. 현장방 카톡 캡쳐</label><input type="file" id="endKakaoSite" multiple style="font-size:12px;" /></div><div class="field"><label>5. 완료 사진 (블로그용)</label><input type="file" id="endDonePhoto" multiple style="font-size:12px;" /></div>
+      <div class="field"><label>기타 현장메모</label><textarea id="endMemo" rows="4" placeholder="현장 메모"></textarea></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button type="button" class="btn" id="endCancelBtn">취소</button>
+        <button type="button" class="btn btn-primary" id="endSaveBtn">자료 저장</button>
+      </div>
+    </div>
+  </div>
   <div class="modal-backdrop open" id="loginBackdrop" style="background:var(--bg); z-index:60;">
     <form class="modal" id="loginForm" style="max-width:320px;">
-      <h3 style="margin:0 0 12px; display:flex; align-items:baseline; gap:6px;">GDesign Studio <span style="font-size:11px; font-weight:400; color:var(--muted);">v26.12.30.25</span></h3>
+      <h3 style="margin:0 0 12px; display:flex; align-items:baseline; gap:6px;">GDesign Studio <span style="font-size:11px; font-weight:400; color:var(--muted);">v26.12.31.055</span></h3>
       <div class="field"><label for="loginName">이름</label><input id="loginName" autocomplete="username" required /></div>
       <div class="field"><label for="loginPin">비밀번호</label><input id="loginPin" type="password" autocomplete="current-password" required /></div>
       <div class="meta" id="loginMsg" role="alert"></div>
@@ -513,7 +568,11 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbw7uHf1_iI8PIBWcp7dmFKJRkpWG4nbonTAw0ynnAfnK5gfmuVf4rUgjmma9q2WSsP-/exec';
     const TOKEN_KEY = 'team_schedule_token';
     let USERS = [];
-    const CATEGORIES = ['미팅', '근무', '카드사용내역', '입금요청', '계약현장'];
+    const CATEGORIES = ['미팅', '근무'];
+    const DISPLAY_CATS = ['미팅', '근무', '주말근무'];
+    const evCat = ev => isWeekendWork(ev) ? '주말근무' : ev.category;
+    const CAT_NAME = { '근무':'휴가' };
+    const catName = c => CAT_NAME[c] || c;
 
     function formatDate(d) {
       const y = d.getFullYear();
@@ -531,6 +590,7 @@
       selectedMembers: new Set(),
       selectedSiteId: '',
       searchQuery: '',
+      tab: 'home',
       events: []
     };
 
@@ -578,23 +638,71 @@
         r.readAsDataURL(file);
       });
     }
+    function parseSiteFiles(ev){
+      const out=[];
+      String(ev&&ev.contractUrl||'').split('\n').filter(Boolean).forEach(line=>{
+        const i=line.indexOf('::');
+        if(i>0) out.push({label:line.slice(0,i), value:line.slice(i+2)});
+        else out.push({label:'계약서', value:line});
+      });
+      if(ev&&ev.estimateUrl && !out.some(f=>f.label==='견적서')) out.push({label:'견적서', value:String(ev.estimateUrl)});
+      return out;
+    }
+    function driveDownloadUrl(url){
+      const id=(String(url).match(/[?&]id=([^&]+)/)||String(url).match(/\/d\/([^/]+)/)||[])[1]||'';
+      return id?('https://drive.google.com/uc?export=download&id='+id):String(url);
+    }
     function fileLinkHtml(url, label) {
       if (!url) return '';
-      const id = (String(url).match(/[?&]id=([^&]+)/) || String(url).match(/\/d\/([^/]+)/) || [])[1] || '';
-      const href = id ? `https://drive.google.com/uc?export=download&id=${esc(id)}` : esc(url);
-      return `<div style="margin-top:6px;"><a class="btn" style="display:inline-block; text-decoration:none;" href="${href}" target="_blank" rel="noopener">${label} 다운로드</a></div>`;
+      if (String(url).includes('::')) {
+        return String(url).split('\n').filter(Boolean).map(line=>{
+          const i=line.indexOf('::'); const lb=i>0?line.slice(0,i):label; const v=i>0?line.slice(i+2):line;
+          if(lb==='현장메모') return `<div style="margin-top:6px;" class="meta">현장메모: ${esc(decodeURIComponent(v))}</div>`;
+          return `<div style="margin-top:6px;"><a class="btn" style="display:inline-block; text-decoration:none;" href="${esc(driveDownloadUrl(v))}" target="_blank" rel="noopener">${esc(lb)} 다운로드</a></div>`;
+        }).join('');
+      }
+      return `<div style="margin-top:6px;"><a class="btn" style="display:inline-block; text-decoration:none;" href="${esc(driveDownloadUrl(url))}" target="_blank" rel="noopener">${label} 다운로드</a></div>`;
+    }
+    function toggleSiteEtc(){const el=document.getElementById('siteEtc');if(el)el.style.display=document.getElementById('site').value==='__etc__'?'':'none';}
+    function isWeekendWork(ev){return ev&&ev.category==='근무'&&(ev.workType==='주말근무'||String(ev.note||'').startsWith('[주말근무]'))}
+    function weekendUsedDate(ev){const m=String(ev&&ev.note||'').match(/\[대체휴무:(\d{4}-\d{2}-\d{2})\]/);return m?m[1]:'';}
+    function renderWeekendPick(){
+      const wrap=document.getElementById('weekendPickWrap'); if(!wrap)return;
+      const show=document.getElementById('category').value==='근무'&&document.getElementById('workType').value==='대체휴무';
+      wrap.style.display=show?'':'none'; if(!show)return;
+      const assignee=document.getElementById('assignee').value||state.currentUserId;
+      const editDate=document.getElementById('date').value;
+      const list=state.events.filter(e=>isWeekendWork(e)&&e.assignee===assignee)
+        .filter(e=>!weekendUsedDate(e)||weekendUsedDate(e)===editDate)
+        .sort((a,b)=>a.date.localeCompare(b.date));
+      document.getElementById('weekendPick').innerHTML=list.length?list.map(e=>{
+        const used=weekendUsedDate(e);
+        return `<label style="display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;cursor:pointer;"><input type="checkbox" data-weekend-pick="${esc(e.id)}" ${used?'checked':''} style="width:18px;height:18px;" /><span><strong>${esc(e.date)}</strong> 주말근무${e.note?' · '+esc(String(e.note).replace(/^\[주말근무\]\s?/,'').replace(/\s*\[대체휴무:[^\]]+\]/,'')):''}</span></label>`;
+      }).join(''):'<div class="meta">아직 안 쓴 주말근무가 없어. 먼저 주말근무를 등록해줘.</div>';
     }
     function updateModalFields() {
       const cat = document.getElementById('category').value;
       document.querySelectorAll('[data-cat]').forEach(el => {
         el.style.display = el.dataset.cat.split(' ').includes(cat) ? '' : 'none';
       });
-      document.getElementById('dateLabel').textContent = cat === '카드사용내역' ? '사용일자' : '날짜';
+      document.getElementById('dateLabel').textContent = cat === '카드사용내역' ? '사용일자' : cat === '근무' && document.getElementById('workType').value==='대체휴무' ? '대체휴무 날짜' : '날짜';
+      renderWeekendPick();
     }
     function eventDetail(ev) {
       const lines = [];
       if (ev.category === '미팅') lines.push(`${ev.startTime} ~ ${ev.endTime}`);
-      if (ev.category === '근무') lines.push(ev.workType || '');
+      if (ev.category === '근무') {
+        lines.push(ev.workType || '');
+        if (isWeekendWork(ev)) {
+          const place=String(ev.note||'').replace(/^\[주말근무\]\s?/,'').replace(/\s*\[대체휴무:[^\]]+\]/,'');
+          if (place) lines.push(place);
+          lines.push(weekendUsedDate(ev) ? '대체휴무 '+weekendUsedDate(ev)+' 사용' : '대체휴무 미사용');
+        }
+        if (ev.workType==='대체휴무') {
+          const used=state.events.filter(e=>isWeekendWork(e)&&e.assignee===ev.assignee&&weekendUsedDate(e)===ev.date).map(e=>e.date);
+          if (used.length) lines.push('주말근무 '+used.join(', '));
+        }
+      }
       if (ev.category === '계약현장') {
         if (ev.siteName) lines.push(ev.siteName);
         if (ev.address) lines.push(ev.address);
@@ -603,12 +711,11 @@
         if (ev.contractAmount) lines.push('계약 ' + won(ev.contractAmount));
         [['계약금',ev.pay1],['착수금',ev.pay2],['중도금',ev.pay3],['잔금',ev.pay4]]
           .filter(x => x[1]).forEach(x => {
-            const dm = String(x[1]).match(/\d{4}-\d{2}-\d{2}/);
-            const amt = String(x[1]).replace(/\d{4}-\d{2}-\d{2}/,'').replace(/[^0-9]/g,'');
-            lines.push(x[0] + (dm ? ' ' + dm[0] : '') + (amt ? ' ' + won(amt) : ''));
+            const pi = payInfo(x[1], ev);
+            lines.push(x[0] + (pi.date ? ' ' + pi.date : '') + (pi.amt ? ' ' + won(pi.amt) : '') + (pi.done ? ' (수금완료)' : ''));
           });
         if (ev.hanssemNo) lines.push('한샘 ' + ev.hanssemNo);
-        if (ev.margin) lines.push('예상마진 ' + ev.margin);
+        if (marginAmt(ev)) lines.push('예상마진 ' + won(marginAmt(ev))); if (isEnded(ev)) lines.push('종료');
         return lines.filter(Boolean).join(' · ');
       }
       if (ev.site) lines.push(ev.site);
@@ -628,10 +735,11 @@
       return v || '-';
     }
     function contractDetailHtml(ev) {
-      const payRows = [['계약금',ev.pay1],['착수금',ev.pay2],['중도금',ev.pay3],['잔금',ev.pay4]].map(x => {
-        const dm = String(x[1] || '').match(/\d{4}-\d{2}-\d{2}/);
-        const amt = String(x[1] || '').replace(/\d{4}-\d{2}-\d{2}/,'').replace(/[^0-9]/g,'');
-        return `<tr><td>${x[0]}</td><td>${dm ? dm[0] : '-'}</td><td style="text-align:right;">${amt ? won(amt) : '-'}</td></tr>`;
+      const canCheck = isAdmin() || ev.assignee === state.currentUserId;
+      const payRows = [['계약금',ev.pay1],['착수금',ev.pay2],['중도금',ev.pay3],['잔금',ev.pay4]].map((x,i) => {
+        const pi = payInfo(x[1], ev);
+        const dis = (!canCheck || (!pi.date && !pi.amt)) ? 'disabled' : '';
+        return `<tr><td>${x[0]}</td><td>${pi.date || '-'}</td><td style="text-align:right;">${pi.amt ? won(pi.amt) : '-'}</td><td style="width:92px;"><label style="cursor:pointer;"><input type="checkbox" data-pay-check="${esc(ev.id)}:${i+1}" ${pi.done?'checked':''} ${dis} /> 수금완료</label></td></tr>`;
       }).join('');
       const row = (k,v) => `<dt>${k}</dt><dd>${esc(v || '-')}</dd>`;
       return `<dl class="detail-grid">
@@ -641,12 +749,17 @@
         <dt>고객연락처</dt><dd>${esc(phoneFmt(ev.phone))}</dd>
         ${row('공사기간', (ev.startDate || '-') + ' ~ ' + (ev.endDate || '-'))}
         ${row('총 계약금액', ev.contractAmount ? won(ev.contractAmount) : '-')}
-        ${row('예상마진', ev.margin ? won(String(ev.margin).replace(/[^0-9]/g,'')) : '-')}
+        ${row('예상마진', marginAmt(ev) ? won(marginAmt(ev)) : '-')}
+        ${row('상태', isEnded(ev) ? '종료' : '진행중')}
         ${row('한샘현장번호', ev.hanssemNo)}
         <dt>결제일정</dt><dd><table class="pay-table">${payRows}</table></dd>
-      </dl>`;
+      </dl><div class="actions">${canCheck ? `<button type="button" class="btn" data-end-toggle="${esc(ev.id)}">${isEnded(ev) ? '종료 취소' : '현장 종료'}</button>` : ''}${isEnded(ev)&&canCheck?`<button type="button" class="btn" data-end-files="${esc(ev.id)}">종료 자료 추가</button>`:''}<button type="button" class="btn" data-download-all="${esc(ev.id)}">자료 전체 다운로드</button></div>`;
     }
     function won(v) { return v ? `${Number(v).toLocaleString('ko-KR')}원` : ''; }
+    function commaFmt(el){const d=String(el.value).replace(/[^0-9]/g,'');el.value=d?Number(d).toLocaleString('ko-KR'):'';}
+    ['contractAmount','margin','amount','pay1Amount','pay2Amount','pay3Amount','pay4Amount'].forEach(id=>{
+      const el=document.getElementById(id); if(el) el.addEventListener('input',()=>commaFmt(el));
+    });
 
     async function api(body) {
       const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...body, token }) });
@@ -662,6 +775,12 @@
       const data = await api(body);
       if (mine !== seq || !token) return;
       applyData(data);
+    }
+    let briefAutoShown=false;
+    function maybeShowBrief(){
+      if(briefAutoShown)return; briefAutoShown=true;
+      try{ if(localStorage.getItem('brief_seen2')===formatDate(new Date()))return; }catch{}
+      setTimeout(()=>{ try{ showBrief(true); localStorage.setItem('brief_seen2',formatDate(new Date())); }catch(err){} },600);
     }
     function applyData(data) {
       USERS = data.users.map(u => ({ ...u, color: /^#[0-9a-fA-F]{6}$/.test(u.color) ? u.color : '#999999' }));
@@ -680,8 +799,8 @@
         briefShown = true;
         let seen = '';
         try { seen = localStorage.getItem('brief_seen') || ''; } catch {}
-        if (seen !== formatDate(new Date())) showBrief(false);
-      }
+        /* 홈이 대신 표시 */
+      }      maybeShowBrief();
     }
 
 
@@ -694,25 +813,28 @@
       const line = txt => `<div style="padding:7px 10px; margin-bottom:5px; border:1px solid var(--border); border-radius:8px; background:var(--bg);">${txt}</div>`;
       const evs = state.events;
       sec('공지 · 미팅', evs.filter(e => e.category === '미팅' && e.date === today)
-        .sort((a,b) => a.startTime.localeCompare(b.startTime))
+        .sort((a,b) => String(a.startTime||'').localeCompare(String(b.startTime||'')))
         .map(e => line(`<strong>${esc(e.startTime)}</strong> ${isNotice(e) ? '<span class="badge">공지</span> ' : ''}${esc(getUser(e.assignee).name)} · ${esc(String(e.note || '').replace(/^\[공지\]\s?/, '').split('\n')[0] || '미팅')}`)));
-      sec('근무', evs.filter(e => e.category === '근무' && e.date === today)
-        .map(e => line(`${esc(getUser(e.assignee).name)} · ${esc(e.workType || '')}`)));
+      sec('휴가 · 주말근무', evs.filter(e => e.category === '근무' && e.date === today)
+        .map(e => line(`${esc(getUser(e.assignee).name)} · ${esc(catLabel(e)==='주말근무'?'주말근무':(e.workType || ''))}`)));
       const sites = evs.filter(e => e.category === '계약현장');
       sec('공사 시작 · 종료', sites.flatMap(e => [
         e.startDate === today ? line(`<strong>시작</strong> ${esc(e.siteName || '')} · ${esc(getUser(e.assignee).name)}`) : '',
         e.endDate === today ? line(`<strong>종료</strong> ${esc(e.siteName || '')} · ${esc(getUser(e.assignee).name)}`) : ''
       ]).filter(Boolean));
-      const pays = [];
-      sites.forEach(e => [['계약금',e.pay1],['착수금',e.pay2],['중도금',e.pay3],['잔금',e.pay4]].forEach(x => {
-        const dm = String(x[1] || '').match(/\d{4}-\d{2}-\d{2}/);
-        if (!dm || (dm[0] !== today && dm[0] !== tmr)) return;
-        const amt = String(x[1]).replace(/\d{4}-\d{2}-\d{2}/,'').replace(/[^0-9]/g,'');
-        pays.push(line(`<strong>${dm[0] === today ? '오늘' : '내일'} ${x[0]}</strong> ${esc(e.siteName || '')} · ${esc(getUser(e.assignee).name)}${amt ? ' · ' + won(amt) : ''}`));
+      const payLimit = formatDate(new Date(Date.now() + 7*86400000));
+      const allPays = [];
+      sites.filter(e=>e.assignee===state.currentUserId).forEach(e => [['계약금',e.pay1],['착수금',e.pay2],['중도금',e.pay3],['잔금',e.pay4]].forEach(x => {
+        const pi = payInfo(x[1], e);
+        if (!pi.date) return;
+        if (pi.done && pi.date !== today) return;
+        if (!pi.done && pi.date > payLimit) return;
+        allPays.push({e, label:x[0], ...pi});
       }));
-      sec('수금 체크', pays);
+      allPays.sort((a,b) => a.date.localeCompare(b.date));
+      sec('내 수금 (오늘 · 다가오는 7일)', allPays.map(p => line(`<strong>${p.date < today ? '지남 ' + p.date : p.date === today ? '오늘' : p.date === tmr ? '내일' : p.date} ${p.label}</strong> ${esc(p.e.siteName || '')} · ${esc(getUser(p.e.assignee).name)}${p.amt ? ' · ' + won(p.amt) : ''}${p.done ? ' · 수금완료' : ''}`)));
       if (!rows.length && !force) return;
-      document.getElementById('briefTitle').textContent = '오늘 종합 (' + today + ')';
+      document.getElementById('briefTitle').textContent = '하루콕 (' + today + ')';
       document.getElementById('briefBody').innerHTML = rows.length ? rows.join('') : '<div class="meta">오늘 일정이 없습니다.</div>';
       document.getElementById('briefBackdrop').classList.add('open');
     }
@@ -769,32 +891,95 @@
     }
 
     function isNotice(ev) { return ev.category === '미팅' && String(ev.note || '').startsWith('[공지]'); }
-    function catLabel(ev) { return isNotice(ev) ? '공지' : ev.category; }
+    function catLabel(ev) { return isNotice(ev) ? '공지' : isWeekendWork(ev) ? '주말근무' : catName(ev.category); }
+    function pillText(ev){
+      const memo=String(ev.note||'').replace(/^\[공지\]\s?/,'').replace(/^\[주말근무\]\s?/,'').replace(/\s*\[대체휴무:[^\]]+\]/,'').split('\n')[0].replace(/\[이미지\].*/,'').trim();
+      if(isWeekendWork(ev)) return memo||'주말근무';
+      if(ev.category==='근무') return (ev.workType||'휴가')+(memo?' · '+memo:'');
+      return memo||(getUser(ev.assignee).name+' · '+catLabel(ev));
+    }
     function filteredEvents() {
       return state.events.filter(ev => {
         if (isNotice(ev)) return true;
-        if (!state.selectedCategories.has(ev.category)) return false;
+        if (!state.selectedCategories.has(evCat(ev))) return false;
         if (!state.selectedMembers.has(ev.assignee)) return false;
         return true;
       });
     }
 
+
+    const HOLIDAYS={'2026-01-01':'신정','2026-02-16':'설날 연휴','2026-02-17':'설날','2026-02-18':'설날 연휴','2026-03-01':'삼일절','2026-03-02':'대체공휴일','2026-05-05':'어린이날','2026-05-24':'부처님오신날','2026-05-25':'대체공휴일','2026-06-06':'현충일','2026-08-15':'광복절','2026-09-24':'추석 연휴','2026-09-25':'추석','2026-09-26':'추석 연휴','2026-10-03':'개천절','2026-10-09':'한글날','2026-12-25':'크리스마스','2027-01-01':'신정','2027-02-05':'설날 연휴','2027-02-06':'설날','2027-02-07':'설날 연휴','2027-03-01':'삼일절','2027-05-05':'어린이날','2027-05-13':'부처님오신날','2027-06-06':'현충일','2027-08-15':'광복절','2027-08-16':'대체공휴일','2027-09-14':'추석 연휴','2027-09-15':'추석','2027-09-16':'추석 연휴','2027-10-03':'개천절','2027-10-04':'대체공휴일','2027-10-09':'한글날','2027-12-25':'크리스마스'};
+    function evTitle(ev){return ev.siteName||ev.site||String(ev.note||'').replace(/^\[공지\]\s?/,'').split('\n')[0]||catLabel(ev);}
+    function payInfo(v,ev){const str=String(v||'');let date='';const dm=str.match(/\d{4}-\d{2}-\d{2}/);if(dm)date=dm[0];else{const km=str.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/);if(km){const mo=Number(km[1]);let y=new Date().getFullYear();const sd=ev&&(ev.startDate||ev.date);if(sd&&/^\d{4}-\d{2}/.test(sd)){y=Number(sd.slice(0,4));if(mo<Number(sd.slice(5,7)))y++;}date=y+'-'+String(mo).padStart(2,'0')+'-'+String(Number(km[2])).padStart(2,'0');}}const rest=str.replace(/\d{4}-\d{2}-\d{2}/g,'').replace(/\d{1,2}\s*월\s*\d{1,2}\s*일/g,'').replace(/\d+(?:\.\d+)?\s*%/g,'');const toks=(rest.match(/[\d,]+/g)||[]).map(t=>t.replace(/,/g,'')).filter(t=>t.length>=4);const amt=toks.sort((a,b)=>Number(b)-Number(a))[0]||'';return{date,amt,done:/기완료|완료/.test(str)};}
+    function isEnded(ev){return String(ev&&ev.margin||'').includes('종료');}
+    function marginAmt(ev){return String(ev&&ev.margin||'').replace(/[^0-9]/g,'');}
+    const homeExpand={mine:false,others:false,pay:false,feed:false};
+    function renderHome(){
+      const wrap=document.getElementById('homeView');if(!wrap)return;
+      const today=formatDate(new Date());
+      const row=(ev,extra='')=>`<button type="button" class="dash-row" data-home-id="${esc(ev.id)}"><strong>${esc(extra||ev.date)}</strong> · <span class="badge">${esc(catLabel(ev))}</span> · ${esc(getUser(ev.assignee).name)} · ${esc(evTitle(ev))}<div class="meta">${esc(eventDetail(ev))}</div></button>`;
+      const todayEvs=state.events.filter(e=>e.date===today&&CATEGORIES.includes(e.category)).sort((a,b)=>(a.startTime||'').localeCompare(b.startTime||''));
+      const mine=todayEvs.filter(e=>e.assignee===state.currentUserId||isNotice(e));
+      const others=todayEvs.filter(e=>e.assignee!==state.currentUserId&&!isNotice(e));
+      const limitList=(list,key,renderFn)=>{const fn=renderFn||(e=>row(e,e.startTime||'오늘'));const shown=homeExpand[key]?list:list.slice(0,4);let h=shown.length?shown.map(fn).join(''):'<div class="meta">없습니다.</div>';if(list.length>4)h+=`<button type="button" class="btn" data-home-more="${key}" style="width:100%;">${homeExpand[key]?'접기 ▲':'더보기 ▼ ('+(list.length-4)+'개 더)'}</button>`;return h;};
+      const payItems=[];state.events.filter(e=>e.category==='계약현장').forEach(e=>{['계약금','착수금','중도금','잔금'].forEach((label,i)=>{const pi=payInfo(e['pay'+(i+1)],e);if(!pi.done&&(pi.date||pi.amt))payItems.push({e,label,n:i+1,...pi});});});
+      payItems.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
+      const payRow=x=>{const can=isAdmin()||x.e.assignee===state.currentUserId;return `<div class="dash-row" data-home-id="${esc(x.e.id)}" style="cursor:pointer; display:flex; align-items:center; gap:10px;"><div style="flex:1; min-width:0;"><strong>${esc(x.date||'-')}</strong> · ${esc(x.e.siteName||'')} · ${esc(x.label)}${x.amt?' · '+won(x.amt):''}<div class="meta">담당 ${esc(getUser(x.e.assignee).name)}${x.date&&x.date<today?' · 지남':x.date===today?' · 오늘':''}</div></div></div>`;};
+      const feed=[...state.events].sort((a,b)=>{const ta=Number((String(a.id).match(/_(\d{10,})/)||[])[1]||0),tb=Number((String(b.id).match(/_(\d{10,})/)||[])[1]||0);return tb-ta||String(b.date).localeCompare(String(a.date));}).slice(0,20);
+      const empty='<div class="meta">없습니다.</div>';
+      wrap.innerHTML=`<div class="month-title" style="margin-bottom:12px;">홈</div><div class="dash-grid">
+        <section class="dash-card"><h3>내 오늘 일정 (${today})${HOLIDAYS[today]?' · '+esc(HOLIDAYS[today]):''}</h3>${limitList(mine,'mine')}</section>
+        <section class="dash-card"><h3>다른 직원 오늘 일정</h3>${limitList(others,'others')}</section>
+        <section class="dash-card"><h3>수금일정 (${payItems.length})</h3>${limitList(payItems,'pay',payRow)}</section>
+        <section class="dash-card"><h3>새 소식</h3>${limitList(feed,'feed',e=>row(e))}</section></div>
+        <div style="display:flex;gap:8px;margin-top:14px;"><button type="button" class="btn" id="homeRefresh" style="flex:1;">새로고침</button><button type="button" class="btn" id="homeLogout" style="flex:1;">로그아웃</button></div>`;
+      wrap.querySelector('#homeRefresh').addEventListener('click',()=>sync().catch(err=>alert('불러오지 못했습니다. '+err.message)));
+      wrap.querySelector('#homeLogout').addEventListener('click',showLogin);
+      wrap.querySelectorAll('[data-home-more]').forEach(btn=>btn.addEventListener('click',()=>{homeExpand[btn.dataset.homeMore]=!homeExpand[btn.dataset.homeMore];renderHome();}));
+      wrap.querySelectorAll('[data-home-id]').forEach(btn=>btn.addEventListener('click',()=>{
+        const ev=state.events.find(e=>e.id===btn.dataset.homeId);if(!ev)return;
+        if(ev.category==='카드사용내역'||ev.category==='입금요청')return;
+        state.selectedDate=ev.date;state.cursor=new Date(ev.date+'T00:00:00');
+        if(CATEGORIES.includes(ev.category))state.selectedCategories.add(evCat(ev));
+        state.selectedMembers.add(ev.assignee);
+        if(ev.category==='계약현장')state.selectedSiteId=ev.id;
+        setTab(ev.category==='계약현장'?'site':'schedule');render();
+      }));
+    }
+    function setTab(tab){state.tab=tab;
+      document.getElementById('homeView').style.display=tab==='home'?'':'none';
+      document.getElementById('siteView').style.display=tab==='site'?'':'none';
+      document.getElementById('scheduleView').style.display=tab==='schedule'?'':'none';
+      document.getElementById('navHome').classList.toggle('active',tab==='home');
+      document.getElementById('navSite').classList.toggle('active',tab==='site');
+      document.getElementById('navSchedule').classList.toggle('active',tab==='schedule');
+      window.scrollTo(0,0);}
+    function renderPayTables(){
+      const wrap=document.getElementById('payTables');if(!wrap)return;
+      const items=[];
+      state.events.filter(e=>e.category==='계약현장').forEach(e=>{['계약금','착수금','중도금','잔금'].forEach((label,i)=>{const pi=payInfo(e['pay'+(i+1)],e);if(pi.date||pi.amt||pi.done)items.push({e,label,n:i+1,...pi});});});
+      items.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
+      const table=(title,list)=>`<h3 style="margin:14px 0 8px;">${title} (${list.length})</h3>`+(list.length?`<div style="overflow-x:auto;"><table class="pay-list"><tr><th>받음</th><th>수금일</th><th>현장</th><th>구분</th><th>금액</th><th>담당</th></tr>${list.map(x=>{const can=isAdmin()||x.e.assignee===state.currentUserId;return `<tr><td><input type="checkbox" data-pay-check="${esc(x.e.id)}:${x.n}" ${x.done?'checked':''} ${can?'':'disabled'} /></td><td>${esc(x.date||'-')}</td><td>${esc(x.e.siteName||'')}</td><td>${esc(x.label)}</td><td style="text-align:right;">${x.amt?won(x.amt):'-'}</td><td>${esc(getUser(x.e.assignee).name)}</td></tr>`;}).join('')}</table></div>`:'<div class="meta">없습니다.</div>');
+      const pending=items.filter(x=>!x.done),done=items.filter(x=>x.done);
+      const sum=list=>list.reduce((a,x)=>a+(Number(x.amt)||0),0);
+      wrap.innerHTML=`<div class="meta">수금 받으면 체크해줘. 체크한 건 아래 수금 완료 표로 넘어가.</div>`+table('수금 예정'+(sum(pending)?' · '+won(sum(pending)):''),pending)+table('수금 완료'+(sum(done)?' · '+won(sum(done)):''),done);
+    }
     function renderSummary() {
       const grid = document.getElementById('summaryGrid');
       const monthKey = `${state.cursor.getFullYear()}-${String(state.cursor.getMonth() + 1).padStart(2, '0')}`;
       const monthEvents = state.events.filter(e => e.date.startsWith(monthKey) && state.selectedMembers.has(e.assignee));
       grid.innerHTML = '';
-      CATEGORIES.forEach(cat => {
-        const count = monthEvents.filter(e => e.category === cat).length;
-        const active = state.selectedCategories.size === 1 && state.selectedCategories.has(cat);
+      DISPLAY_CATS.forEach(cat => {
+        const count = monthEvents.filter(e => evCat(e) === cat).length;
+        const active = state.selectedCategories.has(cat);
         const card = document.createElement('div');
-        card.className = `summary-card ${active ? 'active' : ''}`;
-        card.innerHTML = `<span class="summary-label">${cat}</span><span class="summary-count">${count}</span>`;
+        card.className = `summary-card ${active ? 'active' : ''}`; card.style.opacity = active ? '1' : '0.55'; card.style.cursor='pointer';
+        card.innerHTML = `<span class="summary-label">${catName(cat)}</span><span class="summary-count">${count}</span>`;
         card.addEventListener('click', () => {
-          if (active) {
-            state.selectedCategories = new Set(CATEGORIES);
+          if (state.selectedCategories.has(cat)) {
+            if (state.selectedCategories.size > 1) state.selectedCategories.delete(cat);
           } else {
-            state.selectedCategories = new Set([cat]);
+            state.selectedCategories.add(cat);
           }
           render();
         });
@@ -803,25 +988,6 @@
     }
 
     function renderFilters() {
-      const catWrap = document.getElementById('categoryFilters');
-      catWrap.innerHTML = '';
-      CATEGORIES.forEach(cat => {
-        const chip = document.createElement('button');
-        chip.type = 'button';
-        chip.className = 'chip';
-        chip.style.opacity = state.selectedCategories.has(cat) ? '1' : '0.45';
-        chip.textContent = cat;
-        chip.addEventListener('click', () => {
-          if (state.selectedCategories.has(cat)) {
-            if (state.selectedCategories.size > 1) state.selectedCategories.delete(cat);
-          } else {
-            state.selectedCategories.add(cat);
-          }
-          render();
-        });
-        catWrap.appendChild(chip);
-      });
-
       const memWrap = document.getElementById('memberFilters');
       memWrap.innerHTML = '';
       [['전체선택', () => { state.selectedMembers = new Set(USERS.filter(u => u.active).map(u => u.id)); }],
@@ -869,10 +1035,12 @@
         const isSel = key === state.selectedDate;
         const dayEvs = events.filter(e => e.date === key);
         html += `<div class="day-cell ${isOther ? 'other' : ''} ${isSel ? 'selected' : ''}" data-date="${key}">`;
-        html += `<div class="day-num">${d.getDate()}</div>`;
+        const hol=HOLIDAYS[key];
+        html += `<div class="day-num ${hol?'holiday':d.getDay()===0?'sunday':d.getDay()===6?'saturday':''}">${d.getDate()}</div>`;
+        if(hol)html+=`<div class="holiday-name">${esc(hol)}</div>`;
         dayEvs.slice(0, 3).forEach(ev => {
           const u = getUser(ev.assignee);
-          html += `<div class="ev-pill"><span class="dot" style="background:${u.color}"></span>${esc(u.name)} · ${esc(catLabel(ev))}</div>`;
+          html += `<div class="ev-pill" title="${esc(u.name)} · ${esc(catLabel(ev))} · ${esc(pillText(ev))}"><span class="dot" style="background:${u.color}"></span><span style="overflow:hidden;text-overflow:ellipsis;">${esc(pillText(ev))}</span></div>`;
         });
         if (dayEvs.length > 3) html += `<div class="meta">+${dayEvs.length - 3}건</div>`;
         html += '</div>';
@@ -952,8 +1120,13 @@
       document.getElementById('modalTitle').textContent = ev ? '수정' : '등록';
       document.getElementById('eventId').value = ev ? ev.id : '';
       populateAssigneeDropdown(ev ? ev.assignee : state.currentUserId);
+      const siteNames=[...new Set(state.events.filter(e=>e.category==='계약현장'&&!isEnded(e)&&e.siteName).map(e=>e.siteName))];
+      document.getElementById('site').innerHTML='<option value="">현장 선택</option>'+siteNames.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')+'<option value="__etc__">기타 (직접 입력)</option>';
+      const etcEl=document.getElementById('siteEtc');
+      if (ev && ev.site && !siteNames.includes(ev.site)) { etcEl.value=ev.site; }
+      else etcEl.value='';
       document.getElementById('noticeOption').hidden = !isAdmin();
-      document.getElementById('category').value = ev ? (isNotice(ev) ? '공지' : ev.category) : '미팅';
+      document.getElementById('category').value = ev ? (isNotice(ev) ? '공지' : isWeekendWork(ev) ? '주말근무' : ev.category) : '미팅';
       document.getElementById('category').disabled = !!ev;
       document.getElementById('date').value = ev ? ev.date : state.selectedDate;
       document.getElementById('startTime').value = ev && ev.startTime ? ev.startTime : '09:00';
@@ -966,21 +1139,18 @@
       document.getElementById('startDate').value = ev && ev.startDate ? ev.startDate : state.selectedDate;
       document.getElementById('endDate').value = ev && ev.endDate ? ev.endDate : state.selectedDate;
       [1,2,3,4].forEach(n => {
-        const v = ev ? String(ev['pay'+n] || '') : '';
-        const dm = v.match(/\d{4}-\d{2}-\d{2}/);
-        document.getElementById('pay'+n+'Date').value = dm ? dm[0] : '';
-        document.getElementById('pay'+n+'Amount').value = v.replace(/\d{4}-\d{2}-\d{2}/, '').replace(/[^0-9]/g, '');
+        const pi = ev ? payInfo(ev['pay'+n], ev) : {date:'',amt:''};
+        document.getElementById('pay'+n+'Date').value = pi.date;
+        document.getElementById('pay'+n+'Amount').value = pi.amt;
       });
-      document.getElementById('contractFile').value = '';
-      document.getElementById('estimateFile').value = '';
-      document.getElementById('contractFileNow').innerHTML = ev ? fileLinkHtml(ev.contractUrl, '기존 계약서') : '';
-      document.getElementById('estimateFileNow').innerHTML = ev ? fileLinkHtml(ev.estimateUrl, '기존 견적서') : '';
-      document.getElementById('contractFile').dataset.url = ev && ev.contractUrl ? ev.contractUrl : '';
-      document.getElementById('estimateFile').dataset.url = ev && ev.estimateUrl ? ev.estimateUrl : '';
+      document.getElementById('place').value = ev && isWeekendWork(ev) ? String(ev.note||'').replace(/^\[주말근무\]\s?/,'').replace(/\s*\[대체휴무:[^\]]+\]/,'') : '';
       document.getElementById('note').value = ev ? (ev.note || '').replace(/^\[공지\]\s?/, '').replace(/\n?\[이미지\] https:\/\/\S+/, '') : '';
       document.getElementById('noteImage').value = '';
       document.getElementById('noteImagePreview').innerHTML = ev ? noteImageHtml(ev.note) : '';
       newId = ev ? ev.id : `e_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      ['contractAmount','margin','amount','pay1Amount','pay2Amount','pay3Amount','pay4Amount'].forEach(id=>{const el=document.getElementById(id);if(el)commaFmt(el);});
+      if (ev && ev.site && ![...document.getElementById('site').options].some(o=>o.value===ev.site)) document.getElementById('site').value='__etc__';
+      toggleSiteEtc();
       updateModalFields();
       document.getElementById('modalBackdrop').classList.add('open');
     }
@@ -990,11 +1160,104 @@
     }
 
 
+
+    let photoFilter='전체';
+    function siteDetailHtml(sel){
+      const u=getUser(sel.assignee);
+      const canEdit=isAdmin()||sel.assignee===state.currentUserId;
+      const files=parseSiteFiles(sel);
+      const byLabel=l=>files.filter(f=>f.label.startsWith(l));
+      const row=(k,v)=>`<div class="info-row"><span class="k">${k}</span><span class="v">${esc(v||'미입력')}</span></div>`;
+      const fileRow=(label)=>{
+        const list=files.filter(x=>x.label.startsWith(label));
+        const head=`<div class="info-row"><span style="font-weight:700;">${label}${list.length>1?` <span class="meta" style="font-weight:400;">${list.length}개</span>`:''}</span>${canEdit?`<button type="button" class="pill-btn" data-site-upload="${label}">+ 올리기</button>`:(list.length?'':'<span class="meta">없음</span>')}</div>`;
+        const rows=list.map(f=>{
+          const name=f.label.length>label.length?f.label.slice(label.length).trim().replace(/^\(|\)$/g,''):'파일';
+          return `<div class="info-row"><span class="meta" style="word-break:break-all;">${esc(name)}</span><a class="pill-btn" style="text-decoration:none;flex:none;" href="${esc(driveDownloadUrl(f.value))}" target="_blank" rel="noopener">내려받기</a></div>`;
+        }).join('');
+        return head+rows;
+      };
+      const pays=[['계약금',sel.pay1],['착수금',sel.pay2],['중도금',sel.pay3],['잔금',sel.pay4]].map((x,i)=>({label:x[0],n:i+1,...payInfo(x[1],sel)}));
+      const doneSum=pays.filter(p=>p.done).reduce((a,p)=>a+(Number(p.amt)||0),0);
+      const totalPay=pays.reduce((a,p)=>a+(Number(p.amt)||0),0);
+      const payHtml=pays.filter(p=>p.date||p.amt||p.done).map(p=>`
+        <div style="padding:11px 0;border-bottom:1px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;font-weight:700;"><span>${p.label}</span><span>${p.amt?won(p.amt):'-'}</span></div>
+          <div class="meta">수금일 ${p.date||'미정'}</div>
+          <div class="seg">
+            <button type="button" class="${p.done?'':'on'}" data-pay-set="${esc(sel.id)}:${p.n}:0">예정</button>
+            <button type="button" class="${p.done?'on':''}" data-pay-set="${esc(sel.id)}:${p.n}:1">완료</button>
+          </div>
+        </div>`).join('')||'<div class="meta">결제일정이 없습니다.</div>';
+      const kakao=files.filter(f=>f.label.includes('카톡'));
+      const afterPhotos=files.filter(f=>f.label.startsWith('완료 사진')||f.label.startsWith('착공후 사진'));
+      const photoCats=['공사전 사진','착공중 사진','착공후 사진'];
+      const shownPhotos=files.filter(f=>photoCats.some(c=>f.label.startsWith(c))||f.label.startsWith('완료 사진'))
+        .filter(f=>photoFilter==='전체'||f.label.startsWith(photoFilter.replace(' ','')+' 사진')||(photoFilter==='착공 후'&&f.label.startsWith('완료 사진')));
+      const thumb=f=>{const id=(String(f.value).match(/[?&]id=([^&]+)/)||String(f.value).match(/\/d\/([^/]+)/)||[])[1];return id?`<a href="${esc(driveDownloadUrl(f.value))}" target="_blank" rel="noopener"><img src="https://drive.google.com/thumbnail?id=${esc(id)}&sz=w400" loading="lazy" alt="${esc(f.label)}" /></a>`:'';};
+      const spends=state.events.filter(e=>(e.category==='카드사용내역'||e.category==='입금요청')&&e.site===sel.siteName).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+      const spendSum=spends.reduce((a,e)=>a+(Number(String(e.amount).replace(/[^0-9]/g,''))||0),0);
+      const comments=files.filter(f=>f.label==='댓글').map(f=>{try{return JSON.parse(decodeURIComponent(f.value));}catch(_){return null;}}).filter(Boolean);
+      const memo=files.find(f=>f.label==='현장메모');
+      return `
+      <div style="margin-top:14px;">
+        <div style="font-size:20px;font-weight:800;">${esc(sel.siteName||'')} · ${esc(u.name)}</div>
+        <span class="status-badge">${isEnded(sel)?'현장 종료':'현장진행 중'}</span>
+        <div class="site-grid">
+        <section class="site-card"><h3>현장 정보</h3>
+          ${row('담당자',u.name)}${row('현장명',sel.siteName)}${row('현장주소',sel.address)}${row('고객명',sel.customer)}
+          ${row('연락처',phoneFmt(sel.phone))}${row('공사기간',(sel.startDate||'미입력')+' ~ '+(sel.endDate||'미입력'))}
+          ${row('현장번호',sel.hanssemNo)}${row('작성자',u.name)}
+          ${fileRow('견적서')}${fileRow('계약서')}${fileRow('작업지시서')}
+          <div class="actions"><button type="button" class="btn" data-gantt-edit="${esc(sel.id)}">현장 정보 수정</button></div>
+        </section>
+        <section class="site-card"><h3>수금 내역 <span style="float:right;color:#1d5fb8;font-size:14px;">합계 ${won(totalPay)}</span></h3>
+          ${row('계약금액',sel.contractAmount?won(sel.contractAmount):'미입력')}
+          ${payHtml}
+          ${row('수금 완료',won(doneSum))}${row('남은 수금',won(Math.max(totalPay-doneSum,0)))}${row('예상마진',marginAmt(sel)?won(marginAmt(sel)):'미입력')}
+          <div class="actions"><button type="button" class="btn" data-gantt-edit="${esc(sel.id)}">수금 내역 수정</button></div>
+        </section>
+        <section class="site-card"><h3>공사 후 첨부 파일</h3>
+          <div class="info-row"><span style="font-weight:700;">카톡 파일 (고객 카톡 내역 및 현장방 카톡 내역)</span>${canEdit?'<button type="button" class="pill-btn" data-site-upload="카톡 파일">+ 올리기</button>':''}</div>
+          <div class="meta">관리자와 올린 게시글 작성자에게만 보입니다. (지금은 담당자와 관리자만 올릴 수 있어요)</div>
+          ${kakao.map(f=>`<div class="info-row"><span>${esc(f.label)}</span><a class="btn" style="text-decoration:none;" href="${esc(driveDownloadUrl(f.value))}" target="_blank" rel="noopener">내려받기</a></div>`).join('')}
+          <div class="info-row"><span style="font-weight:700;">기타</span>${canEdit?'<button type="button" class="pill-btn" data-site-upload="기타 파일">+ 올리기</button>':''}</div>
+          ${byLabel('기타 파일').map(f=>`<div class="info-row"><span>${esc(f.label)}</span><a class="btn" style="text-decoration:none;" href="${esc(driveDownloadUrl(f.value))}" target="_blank" rel="noopener">내려받기</a></div>`).join('')}
+          ${memo?`<div class="info-row"><span class="k">현장메모</span><span class="v">${esc(decodeURIComponent(memo.value))}</span></div>`:''}
+          <h3 style="margin-top:16px;">블로그용 내려받기</h3>
+          <div class="seg">
+            <button type="button" data-blog-dl="photo" ${afterPhotos.length?'':'disabled'}>착공 후 사진 ${afterPhotos.length}장</button>
+            <button type="button" data-blog-dl="kakao" ${kakao.length?'':'disabled'}>카톡 파일 ${kakao.length}개</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;"><h3 style="margin:0;">공사 기록 사진</h3>${canEdit?'<button type="button" class="pill-btn" data-photo-add>+ 기록 추가</button>':''}</div>
+          <div class="seg">${['전체','공사 전','착공 중','착공 후'].map(c=>`<button type="button" class="${photoFilter===c?'on':''}" data-photo-filter="${c}">${c}</button>`).join('')}</div>
+          ${shownPhotos.length?`<div class="photo-grid">${shownPhotos.map(thumb).join('')}</div>`:'<div class="meta" style="margin-top:10px;">아직 기록이 없습니다.</div>'}
+        </section>
+        <section class="site-card"><h3>사용 금액 <span style="float:right;color:#1d5fb8;font-size:14px;">합계 ${won(spendSum)}</span></h3>
+          ${spends.length?`<div style="overflow-x:auto;"><table class="pay-list"><tr><th>사용일</th><th>사용한 사람</th><th>구분</th><th style="text-align:right;">금액</th></tr>${spends.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(getUser(e.assignee).name)}</td><td>${esc(e.category)}</td><td style="text-align:right;">${won(String(e.amount).replace(/[^0-9]/g,''))}</td></tr>`).join('')}</table></div>`:'<div class="meta">이 현장으로 등록된 카드·입금이 없습니다.</div>'}
+        </section>
+        <section class="site-card"><h3>댓글</h3>
+          ${comments.map(c=>`<div style="padding:9px 0;border-bottom:1px solid var(--border);"><strong>${esc(c.name)}</strong> <span class="meta">${esc(c.at)}</span><div>${esc(c.text)}</div></div>`).join('')}
+          <textarea id="siteComment" rows="3" placeholder="댓글을 입력하세요" style="width:100%;margin-top:10px;"></textarea>
+          <button type="button" class="pill-btn" data-comment-add="${esc(sel.id)}" style="width:100%;margin-top:8px;padding:12px;">댓글 남기기</button>
+        </section>
+        </div>
+        <div class="actions" style="flex-wrap:wrap;margin-top:12px;">
+          ${canEdit?`<button type="button" class="btn" data-end-toggle="${esc(sel.id)}">${isEnded(sel)?'종료 취소':'현장 종료'}</button>`:''}
+          ${canEdit?`<button type="button" class="btn" data-end-files="${esc(sel.id)}">종료 자료 올리기</button>`:''}
+          <button type="button" class="btn" data-download-all="${esc(sel.id)}">자료 전체 다운로드</button>
+        </div>
+        <button type="button" class="btn" data-site-back style="width:100%;margin-top:12px;padding:12px;">목록으로</button>
+        ${canEdit?`<button type="button" class="btn" data-site-delete="${esc(sel.id)}" style="width:100%;margin-top:8px;padding:12px;color:#c0392b;">현장 삭제</button>`:''}
+        <input type="file" id="siteUploadInput" multiple style="display:none;" />
+      </div>`;
+    }
     function renderGantt() {
+      const st=document.getElementById('siteTitle');if(st)st.textContent=`계약현장 ${state.cursor.getFullYear()}년 ${state.cursor.getMonth()+1}월~`;
       const start = new Date(state.cursor.getFullYear(), state.cursor.getMonth(), 1);
-      const end = new Date(state.cursor.getFullYear(), state.cursor.getMonth() + 3, 1);
+      const end = new Date(state.cursor.getFullYear(), state.cursor.getMonth() + 4, 1);
       const total = end - start;
-      const months = [0,1,2].map(i => {
+      const months = [0,1,2,3].map(i => {
         const d = new Date(start.getFullYear(), start.getMonth()+i, 1);
         return `<div>${d.getMonth()+1}월</div>`;
       }).join('');
@@ -1009,19 +1272,10 @@
         const left = (s-start)/total*100;
         const width = Math.max((e-s)/total*100, 1.5);
         const u = getUser(ev.assignee);
-        html += `<div class="gantt-row"><div class="gantt-track"><div class="gantt-bar" data-site="${esc(ev.id)}" style="left:${left}%; width:${width}%"><span>${esc(ev.siteName||'')} · ${esc(u.name)} · ${esc(ev.startDate.slice(5))}~${esc(ev.endDate.slice(5))}</span></div></div></div>`;
+        html += `<div class="gantt-row"><div class="gantt-track"><div class="gantt-bar" data-site="${esc(ev.id)}" style="left:${left}%; width:${width}%"><span>${esc(ev.siteName||'')}${isEnded(ev)?' (종료)':''} · ${esc(u.name)} · ${esc(ev.startDate.slice(5))}~${esc(ev.endDate.slice(5))}</span></div></div></div>`;
       });
       const sel = sites.find(e => e.id === state.selectedSiteId);
-      if (sel) {
-        const u = getUser(sel.assignee);
-        const canEdit = isAdmin() || sel.assignee === state.currentUserId;
-        html += `<div class="event-card" style="margin-top:10px;">
-          <div class="event-top"><div><span class="dot" style="background:${u.color}"></span> <strong>${esc(u.name)}</strong> · <span class="badge">계약현장</span></div></div>
-          ${contractDetailHtml(sel)}
-          ${fileLinkHtml(sel.contractUrl, '계약서')}${fileLinkHtml(sel.estimateUrl, '견적서')}
-          ${canEdit ? `<div class="actions"><button data-gantt-edit="${esc(sel.id)}">수정</button></div>` : ''}
-        </div>`;
-      }
+      if (sel) html += siteDetailHtml(sel);
       const wrap = document.getElementById('gantt');
       wrap.innerHTML = html;
       wrap.querySelectorAll('[data-site]').forEach(bar => {
@@ -1030,15 +1284,14 @@
           renderGantt();
         });
       });
-      const editBtn = wrap.querySelector('[data-gantt-edit]');
-      if (editBtn) editBtn.addEventListener('click', () => openModal(sel));
+      wrap.querySelectorAll('[data-gantt-edit]').forEach(b=>b.addEventListener('click', () => openModal(sel)));
     }
 
     function renderSearch() {
       const wrap = document.getElementById('searchResults');
       const q = state.searchQuery.replace(/\s+/g, '').toLowerCase();
       if (!q) { wrap.innerHTML = ''; return; }
-      const hits = state.events.filter(ev => {
+      const hits = state.events.filter(ev => CATEGORIES.includes(ev.category)).filter(ev => {
         const u = getUser(ev.assignee);
         const hay = [ev.category, catLabel(ev), u.name, ev.date, ev.note, ev.site, ev.siteName,
           ev.address, ev.customer, ev.phone, ev.purpose, ev.etc, ev.bank, ev.receiver,
@@ -1061,7 +1314,7 @@
           if (!ev) return;
           state.selectedDate = ev.date;
           state.cursor = new Date(ev.date + 'T00:00:00');
-          state.selectedCategories.add(ev.category);
+          state.selectedCategories.add(evCat(ev));
           state.selectedMembers.add(ev.assignee);
           if (ev.category === '계약현장') state.selectedSiteId = ev.id;
           render();
@@ -1070,6 +1323,7 @@
       });
     }
     function render() {
+      renderHome();
       renderSummary();
       renderFilters();
       const events = filteredEvents();
@@ -1078,6 +1332,7 @@
       else renderDayView(mainView, events);
       renderSideDetail(events);
       renderGantt();
+      renderPayTables();
       renderSearch();
     }
 
@@ -1115,32 +1370,49 @@
       state.selectedDate = formatDate(now);
       render();
     });
-    document.getElementById('openCreateBtn').addEventListener('click', () => openModal());
     document.getElementById('quickAddBtn').addEventListener('click', () => openModal());
     document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
     document.getElementById('modalBackdrop').addEventListener('click', e => {
       if (e.target.id === 'modalBackdrop') closeModal();
     });
     document.getElementById('category').addEventListener('change', updateModalFields);
+    document.getElementById('workType').addEventListener('change', updateModalFields);
+    document.getElementById('assignee').addEventListener('change', renderWeekendPick);
+    document.getElementById('site').addEventListener('change', toggleSiteEtc);
     document.getElementById('eventForm').addEventListener('submit', async e => {
       e.preventDefault();
       const val = id => document.getElementById(id).value.trim();
       const record = { id: newId, category: val('category') };
-      record.assignee = ['카드사용내역','입금요청','계약현장','공지'].includes(record.category) ? state.currentUserId : val('assignee');
+      const existEv = state.events.find(e=>e.id===newId);
+      record.assignee = existEv ? existEv.assignee : (['카드사용내역','입금요청','계약현장','공지'].includes(record.category) ? state.currentUserId : val('assignee'));
       record.date = record.category === '입금요청' ? formatDate(new Date()) : record.category === '계약현장' ? val('startDate') : val('date');
       record.startTime = val('startTime'); record.endTime = val('endTime');
       record.workType = val('workType');
       ['site','purpose','etc','bank','receiver','account','evidence','note','siteName','address','customer','phone','margin','hanssemNo','startDate','endDate'].forEach(k => record[k] = val(k));
+      if (record.site === '__etc__') record.site = val('siteEtc');
       record.contractAmount = val('contractAmount').replace(/[,원\s]/g, '');
+      record.margin = val('margin').replace(/[,원\s]/g,'') + (existEv&&isEnded(existEv)?'|종료':'');
       [1,2,3,4].forEach(n => {
         const d = val('pay'+n+'Date');
         const amt = val('pay'+n+'Amount').replace(/[,원\s]/g, '');
-        record['pay'+n] = [d, amt].filter(Boolean).join(' ');
+        const oldEv=state.events.find(e=>e.id===newId);
+        record['pay'+n] = [d, amt, oldEv&&String(oldEv['pay'+n]||'').includes('완료')?'완료':''].filter(Boolean).join(' ');
       });
       record.amount = val('amount').replace(/[,원\s]/g, '');
       if (record.category === '공지') {
         record.category = '미팅';
         record.note = '[공지] ' + record.note;
+      }
+      const weekendPicks=[...document.querySelectorAll('[data-weekend-pick]:checked')].map(c=>c.dataset.weekendPick);
+      if (record.category === '주말근무') {
+        record.category = '근무'; record.workType = '외근';
+        const marker=existEv&&weekendUsedDate(existEv)?' [대체휴무:'+weekendUsedDate(existEv)+']':'';
+        record.note = '[주말근무] ' + val('place') + marker;
+      }
+      if (record.category === '계약현장') {
+        const norm = t => String(t||'').replace(/\s+/g,'').toLowerCase();
+        const dup = state.events.find(x => x.category==='계약현장' && x.id!==record.id && norm(x.siteName)===norm(record.siteName));
+        if (dup) { alert('이미 있는 현장명이야: ' + dup.siteName + '\n같은 이름으로는 등록할 수 없어.'); return; }
       }
       const btn = e.submitter;
       btn.disabled = true;
@@ -1153,17 +1425,24 @@
           record.note = (record.note ? record.note + '\n' : '') + '[이미지] ' + up.url;
         }
         if (record.category === '계약현장') {
-          record.contractUrl = document.getElementById('contractFile').dataset.url || '';
-          record.estimateUrl = document.getElementById('estimateFile').dataset.url || '';
-          const cf = document.getElementById('contractFile').files[0];
-          const ef = document.getElementById('estimateFile').files[0];
-          if (cf) { btn.textContent = '계약서 업로드 중'; record.contractUrl = (await api({ action:'uploadFile', name:cf.name, dataUrl: await fileToDataUrl(cf) })).url; }
-          if (ef) { btn.textContent = '견적서 업로드 중'; record.estimateUrl = (await api({ action:'uploadFile', name:ef.name, dataUrl: await fileToDataUrl(ef) })).url; }
+          record.contractUrl = existEv ? (existEv.contractUrl || '') : '';
+          record.estimateUrl = existEv ? (existEv.estimateUrl || '') : '';
         }
         await sync({ action: 'save', event: record });
+        if (record.category === '근무' && record.workType === '대체휴무') {
+          const targets=state.events.filter(e=>isWeekendWork(e)&&e.assignee===record.assignee&&(weekendPicks.includes(e.id)||weekendUsedDate(e)===record.date));
+          for (const w of targets) {
+            const base=String(w.note||'').replace(/\s*\[대체휴무:[^\]]+\]/,'');
+            const note=weekendPicks.includes(w.id)?(base+' [대체휴무:'+record.date+']').trim():base;
+            if (note!==w.note) await sync({action:'save',event:{...w,note}});
+          }
+        }
         state.selectedDate = record.date;
         state.cursor = new Date(record.date + 'T00:00:00');
         closeModal();
+        if (record.category === '계약현장') { state.selectedSiteId = record.id; setTab('site'); }
+        else if (record.category === '카드사용내역' || record.category === '입금요청') setTab('home');
+        else setTab('schedule');
         render();
       } catch (err) {
         alert(`저장하지 못했습니다. ${err.message}`);
@@ -1193,8 +1472,6 @@
     });
 
     const reload = () => sync().catch(err => alert(`불러오지 못했습니다. ${err.message}`));
-    document.getElementById('refreshBtn').addEventListener('click', reload);
-    document.getElementById('logoutBtn').addEventListener('click', showLogin);
     setInterval(() => {
       if (token && !document.hidden && !document.getElementById('modalBackdrop').classList.contains('open')) sync().catch(() => {});
     }, 60000);
@@ -1205,11 +1482,143 @@
     });
     document.getElementById('briefBtn').addEventListener('click', () => showBrief(true));
     document.getElementById('briefCloseBtn').addEventListener('click', () => {
-      try { localStorage.setItem('brief_seen', formatDate(new Date())); } catch {}
+      try { localStorage.setItem('brief_seen2', formatDate(new Date())); } catch {}
       document.getElementById('briefBackdrop').classList.remove('open');
     });
     document.getElementById('briefBackdrop').addEventListener('click', e => {
       if (e.target.id === 'briefBackdrop') document.getElementById('briefCloseBtn').click();
+    });
+    document.getElementById('navHome').addEventListener('click',()=>setTab('home'));
+    document.getElementById('navSite').addEventListener('click',()=>setTab('site'));
+    document.getElementById('navSchedule').addEventListener('click',()=>setTab('schedule'));
+    document.getElementById('navCreate').addEventListener('click',()=>openModal());
+    document.getElementById('sitePrevBtn').addEventListener('click',()=>{state.cursor=new Date(state.cursor.getFullYear(),state.cursor.getMonth()-1,1);render();});
+    document.getElementById('siteNextBtn').addEventListener('click',()=>{state.cursor=new Date(state.cursor.getFullYear(),state.cursor.getMonth()+1,1);render();});
+    document.getElementById('siteTodayBtn').addEventListener('click',()=>{state.cursor=new Date();state.selectedDate=formatDate(new Date());render();});
+    let endTargetId='';
+    function openEndModal(ev){
+      endTargetId=ev.id;
+      document.getElementById('endTitle').textContent=(ev.siteName||'현장')+' 종료 자료';
+      const files=parseSiteFiles(ev);
+      document.getElementById('endExisting').innerHTML=files.length?('<div class="meta">이미 올라간 자료</div>'+files.map(f=>f.label==='현장메모'?`<div class="meta">현장메모: ${esc(decodeURIComponent(f.value))}</div>`:`<div class="meta">✓ ${esc(f.label)}</div>`).join('')):'';
+      ['endContract','endEstimate','endOrder','endKakaoCustomer','endKakaoSite','endDonePhoto'].forEach(id=>document.getElementById(id).value='');
+      const memo=files.find(f=>f.label==='현장메모');
+      document.getElementById('endMemo').value=memo?decodeURIComponent(memo.value):'';
+      document.getElementById('endBackdrop').classList.add('open');
+    }
+    document.getElementById('endCancelBtn').addEventListener('click',()=>document.getElementById('endBackdrop').classList.remove('open'));
+    document.getElementById('endBackdrop').addEventListener('click',e=>{if(e.target.id==='endBackdrop')e.target.classList.remove('open');});
+    document.getElementById('endSaveBtn').addEventListener('click',async()=>{
+      const ev=state.events.find(x=>x.id===endTargetId); if(!ev)return;
+      const btn=document.getElementById('endSaveBtn'); btn.disabled=true;
+      try{
+        const groups=[['계약서','endContract'],['견적서','endEstimate'],['작업지시서','endOrder'],['고객 카톡 캡쳐','endKakaoCustomer'],['현장방 카톡 캡쳐','endKakaoSite'],['완료 사진','endDonePhoto']];
+        let files=parseSiteFiles(ev).filter(f=>f.label!=='현장메모');
+        for(const [label,id] of groups){
+          const list=[...document.getElementById(id).files];
+          for(let i=0;i<list.length;i++){
+            btn.textContent=label+' 업로드 중 ('+(i+1)+'/'+list.length+')';
+            const up=await api({action:'uploadFile',name:(ev.siteName||'현장')+'_'+label+'_'+list[i].name,dataUrl:list[i].type.startsWith('image/')?await compressImage(list[i]):await fileToDataUrl(list[i])});
+            files.push({label:label+' ('+list[i].name+')',value:up.url});
+          }
+        }
+        const memo=document.getElementById('endMemo').value.trim();
+        if(memo)files.push({label:'현장메모',value:encodeURIComponent(memo)});
+        const rec={...ev,contractUrl:files.map(f=>f.label+'::'+f.value).join('\n')};
+        btn.textContent='저장 중';
+        await sync({action:'save',event:rec});
+        document.getElementById('endBackdrop').classList.remove('open');
+      }catch(err){alert('저장하지 못했습니다. '+err.message);}
+      btn.disabled=false; btn.textContent='자료 저장';
+    });
+    document.addEventListener('click', async e => {
+      const dl=e.target.closest('[data-download-all]');
+      if(dl){
+        const ev=state.events.find(x=>x.id===dl.dataset.downloadAll); if(!ev)return;
+        const lines=[ev.siteName||'', '현장주소: '+(ev.address||''),'고객명: '+(ev.customer||''),'고객연락처: '+(ev.phone||''),'공사기간: '+(ev.startDate||'')+' ~ '+(ev.endDate||''),'총 계약금액: '+(ev.contractAmount?won(ev.contractAmount):''),'예상마진: '+(marginAmt(ev)?won(marginAmt(ev)):''),'한샘현장번호: '+(ev.hanssemNo||''),'','결제일정'];
+        [['계약금',ev.pay1],['착수금',ev.pay2],['중도금',ev.pay3],['잔금',ev.pay4]].forEach(x=>{const pi=payInfo(x[1],ev);lines.push(x[0]+' '+(pi.date||'-')+' '+(pi.amt?won(pi.amt):'-')+(pi.done?' 수금완료':''));});
+        const files=parseSiteFiles(ev);
+        const memo=files.find(f=>f.label==='현장메모');
+        if(memo)lines.push('','현장메모: '+decodeURIComponent(memo.value));
+        const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
+        const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(ev.siteName||'현장')+'_계약현장.txt';a.click();
+        const dlFiles=files.filter(f=>f.label!=='현장메모');
+        dlFiles.forEach((f,i)=>setTimeout(()=>{const l=document.createElement('a');l.href=driveDownloadUrl(f.value);l.target='_blank';l.rel='noopener';document.body.appendChild(l);l.click();l.remove();},600*(i+1)));
+        if(dlFiles.length)alert('자료 '+dlFiles.length+'개를 순서대로 내려받아. 브라우저가 여러 파일 다운로드를 막으면 주소창 옆에서 허용해줘.');
+        return;
+      }
+
+      const pf=e.target.closest('[data-photo-filter]');
+      if(pf){photoFilter=pf.dataset.photoFilter;render();return;}
+      const back=e.target.closest('[data-site-back]');
+      if(back){state.selectedSiteId='';render();return;}
+      const del=e.target.closest('[data-site-delete]');
+      if(del){if(!confirm('이 현장을 삭제할까요?'))return;try{await sync({action:'delete',id:del.dataset.siteDelete,category:'계약현장'});state.selectedSiteId='';}catch(err){alert('삭제하지 못했습니다. '+err.message);}return;}
+      const ps=e.target.closest('[data-pay-set]');
+      if(ps){const [id,n,done]=ps.dataset.paySet.split(':');const ev=state.events.find(x=>x.id===id);if(!ev)return;const old=ev['pay'+n];let v=String(old||'').replace(/\s*기완료/g,'').replace(/\s*완료/g,'');if(done==='1')v=(v+' 완료').trim();ev['pay'+n]=v;render();api({action:'save',event:{...ev}}).catch(err=>{ev['pay'+n]=old;render();alert('저장하지 못했습니다. '+err.message);});return;}
+      const up=e.target.closest('[data-site-upload]');
+      const pa=e.target.closest('[data-photo-add]');
+      if(up||pa){
+        let label=up?up.dataset.siteUpload:'';
+        if(pa){const c=prompt('어떤 사진이야? 1=공사 전, 2=착공 중, 3=착공 후','3');label={'1':'공사전 사진','2':'착공중 사진','3':'착공후 사진'}[c]||'';if(!label)return;}
+        const input=document.getElementById('siteUploadInput');input.dataset.label=label;input.click();return;
+      }
+      const bd=e.target.closest('[data-blog-dl]');
+      if(bd){const ev=state.events.find(x=>x.id===state.selectedSiteId);if(!ev)return;const files=parseSiteFiles(ev);const list=bd.dataset.blogDl==='photo'?files.filter(f=>f.label.startsWith('완료 사진')||f.label.startsWith('착공후 사진')):files.filter(f=>f.label.includes('카톡'));list.forEach((f,i)=>setTimeout(()=>{const l=document.createElement('a');l.href=driveDownloadUrl(f.value);l.target='_blank';l.rel='noopener';document.body.appendChild(l);l.click();l.remove();},600*i));return;}
+      const ca=e.target.closest('[data-comment-add]');
+      if(ca){const ev=state.events.find(x=>x.id===ca.dataset.commentAdd);const text=document.getElementById('siteComment').value.trim();if(!ev||!text)return;const me=getUser(state.currentUserId);const c={name:me.name,at:formatDate(new Date()),text};const files=parseSiteFiles(ev);files.push({label:'댓글',value:encodeURIComponent(JSON.stringify(c))});ca.disabled=true;try{await sync({action:'save',event:{...ev,contractUrl:files.map(f=>f.label+'::'+f.value).join('\n')}});}catch(err){alert('저장하지 못했습니다. '+err.message);render();}return;}
+      const ef=e.target.closest('[data-end-files]');
+      if(ef){const ev=state.events.find(x=>x.id===ef.dataset.endFiles);if(ev)openEndModal(ev);return;}
+      const btn = e.target.closest('[data-end-toggle]'); if (!btn) return;
+      const ev = state.events.find(x => x.id === btn.dataset.endToggle); if (!ev) return;
+      if (!isEnded(ev)) {
+        const files=parseSiteFiles(ev);
+        const has=pred=>files.some(pred);
+        const need=[
+          ['계약서', has(f=>f.label.startsWith('계약서'))],
+          ['견적서', has(f=>f.label.startsWith('견적서'))],
+          ['작업지시서', has(f=>f.label.startsWith('작업지시서'))],
+          ['고객 카톡 캡쳐', has(f=>f.label.startsWith('고객 카톡')||f.label.startsWith('카톡 파일'))],
+          ['현장방 카톡 캡쳐', has(f=>f.label.startsWith('현장방 카톡')||f.label.startsWith('카톡 파일'))],
+          ['완료 사진', has(f=>f.label.startsWith('완료 사진')||f.label.startsWith('착공후 사진'))],
+          ['기타 현장메모', has(f=>f.label==='현장메모')]
+        ];
+        const missing=need.filter(x=>!x[1]).map(x=>x[0]);
+        if (missing.length) { alert('아직 안 올라간 자료가 있어서 종료 못 해:\n- '+missing.join('\n- ')+'\n\n[종료 자료 올리기]에서 올려줘.'); return; }
+        if (!confirm((ev.siteName||'이 현장') + ' 자료 다 올라갔어. 종료할까요? 입금요청 현장명 목록에서 빠집니다.')) return;
+        btn.disabled = true;
+        try { await sync({action:'save', event:{...ev, margin: marginAmt(ev)+'|종료'}}); }
+        catch (err) { alert('저장하지 못했습니다. ' + err.message); render(); }
+        return;
+      }
+      if (!confirm((ev.siteName||'이 현장') + ' 종료를 취소할까요? 입금요청 현장명 목록에 다시 나옵니다.')) return;
+      const rec = {...ev, margin: marginAmt(ev)};
+      btn.disabled = true;
+      try { await sync({action:'save', event:rec}); }
+      catch (err) { alert('저장하지 못했습니다. ' + err.message); render(); }
+    });
+    document.addEventListener('change', async e => {
+      if(e.target.id==='siteUploadInput'){
+        const ev=state.events.find(x=>x.id===state.selectedSiteId);const label=e.target.dataset.label;const list=[...e.target.files];
+        if(!ev||!label||!list.length)return;
+        try{
+          const files=parseSiteFiles(ev);
+          for(let i=0;i<list.length;i++){
+            const up=await api({action:'uploadFile',name:(ev.siteName||'현장')+'_'+label+'_'+list[i].name,dataUrl:list[i].type.startsWith('image/')?await compressImage(list[i]):await fileToDataUrl(list[i])});
+            files.push({label:label+' ('+list[i].name+')',value:up.url});
+          }
+          await sync({action:'save',event:{...ev,contractUrl:files.map(f=>f.label+'::'+f.value).join('\n')}});
+        }catch(err){alert('업로드하지 못했습니다. '+err.message);render();}
+        return;
+      }
+      const cb = e.target.closest('[data-pay-check]'); if (!cb) return;
+      const [id,n] = cb.dataset.payCheck.split(':');
+      const ev = state.events.find(x => x.id === id); if (!ev) return;
+      const old = ev['pay'+n];
+      let v = String(old || '').replace(/\s*기완료/g,'').replace(/\s*완료/g,'');
+      if (cb.checked) v = (v + ' 완료').trim();
+      ev['pay'+n] = v; render();
+      api({action:'save',event:{...ev}}).catch(err=>{ev['pay'+n]=old;render();alert('저장하지 못했습니다. '+err.message);});
     });
     initTimeSelects();
     render();
